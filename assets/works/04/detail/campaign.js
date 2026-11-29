@@ -1,23 +1,45 @@
 const dialog = document.querySelector('dialog');
 const preview = dialog.querySelector('img');
 const caption = document.querySelector('#caption');
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+let requestNumber = 0;
+
 document.querySelectorAll('.zoom').forEach(link => {
-  link.addEventListener('click', event => {
+  link.addEventListener('click', async event => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || !dialog.showModal) return;
     event.preventDefault();
-    preview.src = link.href;
-    preview.alt = link.dataset.caption || link.querySelector('img').alt;
+    const request = ++requestNumber;
+    const thumbnail = link.querySelector('img');
+    preview.alt = link.dataset.caption || thumbnail.alt;
     caption.textContent = preview.alt;
+    preview.src = link.href;
+    try {
+      await preview.decode();
+    } catch {
+      if (request === requestNumber) location.assign(link.href);
+      return;
+    }
+    if (request !== requestNumber || dialog.open) return;
+    const origin = (thumbnail || link).getBoundingClientRect();
+    dialog.getAnimations().forEach(animation => animation.cancel());
     dialog.showModal();
+    if (reducedMotion.matches || !dialog.animate) return;
+    const box = dialog.getBoundingClientRect();
+    const dx = origin.left + origin.width / 2 - box.left - box.width / 2;
+    const dy = origin.top + origin.height / 2 - box.top - box.height / 2;
+    const scale = Math.min(.9, Math.max(.08, origin.width / box.width));
+    dialog.animate([
+      {transform: `translate(${dx}px, ${dy}px) scale(${scale})`, opacity: .35},
+      {transform: 'none', opacity: 1}
+    ], {duration: 420, easing: 'cubic-bezier(.18,.78,.2,1)'});
   });
 });
 dialog.querySelector('button').addEventListener('click', () => dialog.close());
 dialog.addEventListener('click', event => {
   if (event.target === dialog) dialog.close();
 });
-
 const sheets = Array.from(document.querySelectorAll('.sheet'));
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
 let lastWheel = 0;
 let turnStarted = 0;
 let turning = false;
