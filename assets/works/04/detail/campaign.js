@@ -1,51 +1,3 @@
-const links = Array.from(document.querySelectorAll('.selector a'));
-const episodes = links.map(link => document.querySelector(link.hash));
-const videos = episodes.map(episode => episode.querySelector('video'));
-
-function showEpisode(selected) {
-  episodes.forEach((episode, i) => {
-    episode.hidden = i !== selected;
-    if (episode.hidden) {
-      videos[i].pause();
-      links[i].removeAttribute('aria-current');
-    } else {
-      links[i].setAttribute('aria-current', 'true');
-    }
-  });
-}
-
-function episodeFromHash() {
-  return episodes.findIndex(episode => '#' + episode.id === location.hash);
-}
-
-showEpisode(Math.max(0, episodeFromHash()));
-window.addEventListener('hashchange', () => {
-  const index = episodeFromHash();
-  if (index >= 0) showEpisode(index);
-});
-
-links.forEach((link, index) => {
-  link.addEventListener('click', event => {
-    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    showEpisode(index);
-    history.replaceState(null, '', link.hash);
-  });
-});
-
-videos.forEach((video, index) => {
-  video.addEventListener('ended', () => {
-    if (document.hidden || episodes[index].hidden) return;
-    const box = video.getBoundingClientRect();
-    if (box.bottom <= 0 || box.top >= window.innerHeight) return;
-    const next = (index + 1) % videos.length;
-    showEpisode(next);
-    history.replaceState(null, '', links[next].hash);
-    videos[next].currentTime = 0;
-    videos[next].play().catch(() => {});
-  });
-});
-
 const dialog = document.querySelector('dialog');
 const preview = dialog.querySelector('img');
 const caption = document.querySelector('#caption');
@@ -54,7 +6,7 @@ document.querySelectorAll('.zoom').forEach(link => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || !dialog.showModal) return;
     event.preventDefault();
     preview.src = link.href;
-    preview.alt = link.querySelector('img').alt;
+    preview.alt = link.dataset.caption || link.querySelector('img').alt;
     caption.textContent = preview.alt;
     dialog.showModal();
   });
@@ -63,3 +15,32 @@ dialog.querySelector('button').addEventListener('click', () => dialog.close());
 dialog.addEventListener('click', event => {
   if (event.target === dialog) dialog.close();
 });
+
+const sheets = Array.from(document.querySelectorAll('.sheet'));
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+let lastWheel = 0;
+let turnStarted = 0;
+let turning = false;
+window.addEventListener('wheel', event => {
+  if (dialog.open || reducedMotion.matches || event.ctrlKey || !event.deltaY ||
+      Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
+  const now = performance.now();
+  const sameGesture = now - lastWheel < 150;
+  lastWheel = now;
+  if (turning && (sameGesture || now - turnStarted < 650)) {
+    event.preventDefault();
+    return;
+  }
+  turning = false;
+  const current = sheets.findIndex(sheet => {
+    const box = sheet.getBoundingClientRect();
+    return box.top <= innerHeight / 2 && box.bottom > innerHeight / 2;
+  });
+  if (current < 0 || sheets[current].offsetHeight > innerHeight + 1) return;
+  const next = sheets[current + Math.sign(event.deltaY)];
+  if (!next) return;
+  event.preventDefault();
+  turning = true;
+  turnStarted = now;
+  next.scrollIntoView({behavior: 'smooth', block: 'start'});
+}, {passive: false});
