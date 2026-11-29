@@ -44,7 +44,7 @@ let lastWheel = 0;
 let turnStarted = 0;
 let turning = false;
 window.addEventListener('wheel', event => {
-  if (dialog.open || document.querySelector(":popover-open") || reducedMotion.matches || event.ctrlKey || !event.deltaY ||
+  if (dialog.open || reducedMotion.matches || event.ctrlKey || !event.deltaY ||
       Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
   const now = performance.now();
   const sameGesture = now - lastWheel < 150;
