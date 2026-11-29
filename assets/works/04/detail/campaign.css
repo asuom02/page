@@ -252,64 +252,55 @@ h1 { font-size: clamp(45px, 5.25vw, 86px); }
   .brief-header h2 { font-size: 24px; }
   .episode .still img { height: 10svh; }
 }
-#generation { padding-block: clamp(10px,2.6svh,26px) 25px; }
-.production { max-width: min(1450px, 175svh); }
-.production .role-head h2 { margin: 6px 0 clamp(10px,2svh,24px); }
-.work-row { display: grid; grid-template-columns: minmax(0,.7fr) minmax(0,1.65fr); align-items: center; gap: clamp(14px,2.6vw,38px); border-top: 1px solid #948b7e; padding-block: clamp(8px,1.4svh,16px); }
-.work-text h3 { margin-bottom: 6px; }
-.work-text p { max-width: 30em; }
-.prompt-evidence { display: grid; grid-template-columns: minmax(0,.83fr) minmax(0,1.2fr); align-items: center; gap: clamp(12px,1.6vw,22px); }
-.prompt-copy blockquote { font: 400 clamp(15px,1.12vw,19px)/1.35 Georgia,serif; word-break: normal; text-wrap: pretty; }
+#generation { padding-block: 12px 24px; }
+.production { max-width: min(1360px, 122svh); }
+.production .role-head h2 {
+  font-size: clamp(28px, 5.6svh, 58px);
+  margin: 4px 0 clamp(8px, 1.2svh, 14px);
+}
+.work-row {
+  display: grid;
+  grid-template-columns: minmax(0, .72fr) minmax(0, 2fr);
+  align-items: start;
+  gap: clamp(14px, 2vw, 30px);
+  border-top: 1px solid #948b7e;
+  padding-block: clamp(5px, 1svh, 10px);
+}
+.work-text h3 { margin-bottom: 5px; }
+.work-text .phrase { display: inline; }
+.asset-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(8px, 1.3vw, 18px);
+  align-items: start;
+}
+.prompt-copy blockquote {
+  font: clamp(14px, 1.05vw, 18px)/1.35 Georgia, serif;
+  word-break: normal;
+  text-wrap: pretty;
+}
 .production img { display: block; width: 100%; height: auto; }
-.settings-proof { width: min(100%,75svh); }
-.settings-proof figcaption { color: var(--note); font-weight: 700; }
-.ending-pair { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(8px,1.2vw,18px); width: min(100%,87svh); align-self: start; }
-.ending-pair b { color: var(--red); }
-.production .ending-pair p { margin-top: 2px; font-size: clamp(13px,1vw,16px); line-height: 1.35; }
-.scene-sample { width: min(100%,34svh); }
-@media (min-width: 681px) and (max-height: 820px) {
-  #generation { padding-block: 10px 22px; }
-  .production .role-head h2 { font-size: clamp(33px,5.8svh,55px); margin-bottom: 7px; }
-  .work-row { padding-block: 6px; }
-  .settings-proof { width: min(100%,69svh); }
-  .ending-pair { width: min(100%,82svh); }
-}
+.asset-pair figcaption b { color: var(--red); }
+.comparison-pair time { color: var(--note); white-space: nowrap; }
+.production .ending-pair p { margin-top: 2px; font-size: clamp(13px, 1vw, 16px); line-height: 1.35; }
 @media (max-width: 680px) {
-  .production .role-head .label { font-size: 14px; }
-  .work-row { grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr); gap: 7px 12px; align-items: start; }
-  .work-text h3 { margin-bottom: 3px; }
-  .work-text .phrase { display: inline; }
-  .work-row { padding-block: 5px; }
-  .prompt-copy { grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
-  .prompt-evidence { display: contents; }
-  .prompt-copy blockquote { grid-column: 1 / -1; padding-left: 9px; border-left: 2px solid var(--red); font-size: 15px; line-height: 1.28; }
-  .scene-sample { width: 100%; align-self: center; }
-  .upscale-sample { display: block; }
-  .settings-proof { margin-top: 5px; width: min(100%,39svh); }
-  .ending-work { display: block; }
-  .ending-pair { margin-top: 6px; }
-  .production .ending-pair p { font-size: 13px; }
-}
-@media (max-width: 680px) and (max-height: 720px) {
-  .work-row { padding-block: 4px; }
-  .work-row .work-text p { font-size: 13px; line-height: 1.34; }
-  .prompt-copy blockquote { font-size: 14px; line-height: 1.22; }
-  .production .role-head h2 { margin: 2px 0 5px; }
-  .settings-proof { width: min(100%,40svh); }
-  .production .ending-pair p { font-size: 12px; }
+  .work-row { grid-template-columns: minmax(0, 1fr); gap: 7px; padding-block: 8px; }
+  .production .role-head .label { font-size: 13px; }
+  .production .role-head h2 { font-size: clamp(25px, 6.4vw, 38px); }
+  .prompt-evidence { grid-template-columns: minmax(0, 1fr); }
 }
 .upscale-compare {
   --split: 50%;
   position: relative;
   overflow: hidden;
-  aspect-ratio: 52 / 15;
+  aspect-ratio: 16 / 9;
   background: #201f1d;
   cursor: ew-resize;
   touch-action: pan-y;
   user-select: none;
 }
 .upscale-compare:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
-.upscale-compare img { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.upscale-compare img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
 .compare-original { clip-path: inset(0 calc(100% - var(--split)) 0 0); }
 .compare-line { position: absolute; inset-block: 0; left: var(--split); width: 2px; background: #fff; transform: translateX(-50%); pointer-events: none; }
 .compare-line::after {
@@ -331,3 +322,22 @@ h1 { font-size: clamp(45px, 5.25vw, 86px); }
 .compare-label { position: absolute; bottom: 6px; padding: 2px 6px; background: #201f1de8; color: #fff; font-size: clamp(11px, 1vw, 14px); font-weight: 700; pointer-events: none; }
 .compare-left { left: 6px; }
 .compare-right { right: 6px; }
+@media (min-width: 681px) and (max-height: 720px) {
+  .production { max-width: 109svh; }
+  .work-row { gap: 14px; padding-block: 5px; }
+  .production .role-head h2 { font-size: clamp(27px, 5svh, 38px); }
+  .production h3 { font-size: 18px; }
+  .work-text p, .prompt-copy blockquote { font-size: 14px; line-height: 1.32; }
+}
+@media (max-width: 380px) {
+  .compare-label { bottom: 3px; padding: 1px 3px; font-size: 10px; }
+  .compare-left { left: 3px; }
+  .compare-right { right: 3px; }
+}
+@media (min-width: 681px) and (max-height: 660px) {
+  #generation { padding-block: 8px 20px; }
+  .work-row { grid-template-columns: minmax(0, .58fr) minmax(0, 2fr); gap: 12px; }
+  .prompt-copy blockquote { font-size: 13px; line-height: 1.22; }
+  .production .work-text p { font-size: 14px; line-height: 1.35; }
+  .production figcaption { font-size: 12px; }
+}

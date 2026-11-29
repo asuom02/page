@@ -67,29 +67,30 @@ window.addEventListener('wheel', event => {
   next.scrollIntoView({behavior: 'smooth', block: 'start'});
 }, {passive: false});
 
-const upscaleCompare = document.querySelector('.upscale-compare');
-function setComparisonSplit(value) {
-  const split = Math.min(100, Math.max(0, Math.round(value)));
-  upscaleCompare.style.setProperty('--split', split + '%');
-  upscaleCompare.setAttribute('aria-valuenow', split);
-  upscaleCompare.setAttribute('aria-valuetext', `원본 ${split}%, 업스케일 ${100 - split}%`);
-}
-function moveComparisonPointer(event) {
-  const box = upscaleCompare.getBoundingClientRect();
-  setComparisonSplit((event.clientX - box.left) / box.width * 100);
-}
-upscaleCompare.addEventListener('pointerdown', event => {
-  if (!event.isPrimary || event.button !== 0) return;
-  upscaleCompare.setPointerCapture(event.pointerId);
-  moveComparisonPointer(event);
-});
-upscaleCompare.addEventListener('pointermove', event => {
-  if (upscaleCompare.hasPointerCapture(event.pointerId)) moveComparisonPointer(event);
-});
-upscaleCompare.addEventListener('keydown', event => {
-  const split = Number(upscaleCompare.getAttribute('aria-valuenow'));
-  const positions = {ArrowLeft: split - 5, ArrowRight: split + 5, Home: 0, End: 100};
-  if (!Object.hasOwn(positions, event.key)) return;
-  event.preventDefault();
-  setComparisonSplit(positions[event.key]);
+document.querySelectorAll('.upscale-compare').forEach(upscaleCompare => {
+  function setComparisonSplit(value) {
+    const split = Math.min(100, Math.max(0, Math.round(value)));
+    upscaleCompare.style.setProperty('--split', split + '%');
+    upscaleCompare.setAttribute('aria-valuenow', split);
+    upscaleCompare.setAttribute('aria-valuetext', `원본 ${split}%, 업스케일 ${100 - split}%`);
+  }
+  function moveComparisonPointer(event) {
+    const box = upscaleCompare.getBoundingClientRect();
+    setComparisonSplit((event.clientX - box.left) / box.width * 100);
+  }
+  upscaleCompare.addEventListener('pointerdown', event => {
+    if (!event.isPrimary || event.button !== 0) return;
+    upscaleCompare.setPointerCapture(event.pointerId);
+    moveComparisonPointer(event);
+  });
+  upscaleCompare.addEventListener('pointermove', event => {
+    if (upscaleCompare.hasPointerCapture(event.pointerId)) moveComparisonPointer(event);
+  });
+  upscaleCompare.addEventListener('keydown', event => {
+    const split = Number(upscaleCompare.getAttribute('aria-valuenow'));
+    const positions = {ArrowLeft: split - 5, ArrowRight: split + 5, Home: 0, End: 100};
+    if (!Object.hasOwn(positions, event.key)) return;
+    event.preventDefault();
+    setComparisonSplit(positions[event.key]);
+  });
 });
