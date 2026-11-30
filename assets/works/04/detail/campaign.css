@@ -355,3 +355,33 @@ h1 { font-size: clamp(45px, 5.25vw, 86px); }
   .production .work-text p { font-size: 14px; line-height: 1.35; }
   .production figcaption { font-size: 12px; }
 }
+
+/* ===== 마지막 장: 윤동현의 역할 (3단 정리) ===== */
+#generation .rolepage { max-width: min(1440px, 150svh); }
+.role-head2 { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; padding-bottom: clamp(12px, 2svh, 20px); border-bottom: 1px solid #948b7e; }
+.role-head2 h2 { font-size: clamp(30px, 5.4svh, 56px); margin: 4px 0 0; }
+.role-tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; max-width: 46%; }
+.role-tags li { padding: 6px 12px; border: 1px solid #c9bfb2; border-radius: 999px; font-size: clamp(12px, .95vw, 14px); font-weight: 700; color: #4a443d; background: #f7f3ec; }
+.role-tags li:nth-child(-n+3) { border-color: var(--red); color: var(--red); background: #fff; }
+.role-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2vw, 32px); margin-top: clamp(14px, 2.4svh, 26px); }
+.rc { display: flex; flex-direction: column; gap: clamp(8px, 1.3svh, 14px); min-width: 0; }
+.rc + .rc { border-left: 1px solid #d6cdc1; padding-left: clamp(16px, 2vw, 32px); }
+.rc-head { display: grid; gap: 6px; align-content: start; min-height: clamp(96px, 13svh, 130px); }
+.rc-no { font: 700 clamp(13px, 1vw, 15px)/1 Georgia, serif; color: var(--red); letter-spacing: .08em; }
+.rc-head h3 { margin: 0; font-size: clamp(19px, 1.6vw, 25px); letter-spacing: -.03em; }
+.rc-head p { margin: 0; font-size: clamp(14px, 1vw, 16px); line-height: 1.5; color: #4a443d; text-wrap: pretty; }
+.rc figure { margin: 0; }
+.rc a.zoom img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.rc figcaption { margin-top: 5px; font-size: clamp(12px, .9vw, 14px); line-height: 1.35; color: #4a443d; }
+.rc figcaption b { color: var(--red); margin-right: 6px; }
+.rc figcaption time { color: var(--note); margin-left: 4px; }
+.prompt-card { padding: 12px 14px; background: #ebe6de; border-left: 2px solid var(--red); }
+.prompt-card p { margin: 0 0 6px; color: var(--red); font-size: 12px; font-weight: 700; }
+.prompt-card blockquote { margin: 0; font: clamp(13px, .95vw, 15px)/1.45 Georgia, serif; color: #2b2723; text-wrap: pretty; }
+@media (max-width: 900px) {
+  .role-head2 { flex-direction: column; align-items: flex-start; }
+  .role-tags { justify-content: flex-start; max-width: none; }
+  .role-cols { grid-template-columns: minmax(0, 1fr); }
+  .rc + .rc { border-left: 0; padding-left: 0; border-top: 1px solid #d6cdc1; padding-top: 16px; }
+  .rc-head { min-height: 0; }
+}
