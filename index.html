@@ -511,7 +511,7 @@
     /* 플레이어 폭: 최대 1000px, 화면 높이에 맞춰 축소 (1920×950에서 약 950px, 설명칸까지 한 화면) */
     .film-viewport {
       flex: 0 1 auto;
-      width: min(1000px, calc((100svh - 416px) * 1.77778), calc(100% - 252px));
+      width: min(1000px, calc((100svh - 490px) * 1.77778), calc(100% - 252px));
       min-width: 0;
       overflow: hidden;
       border-radius: 2px;
@@ -580,14 +580,16 @@
       margin: 4px 0 7px;
     }
 
-    /* 참여 형태 · 담당 역할 */
-    .film-role { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 0 0 9px; white-space: normal !important; line-height: 1.4 !important; }
-    .film-role .role-badge { flex: none; padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; color: #0c0d10; background: #e8edf4; white-space: nowrap; }
-    .film-role.team .role-badge { color: #e8edf4; background: transparent; box-shadow: inset 0 0 0 1px rgba(232,237,244,.5); }
-    .film-role .role-list { font-size: 13.5px; color: #dfe5ee; text-wrap: balance; }
+    /* 참여 형태 · 담당 역할 (기획안 버튼과 한 줄) */
+    .film-meta { display: flex; align-items: center; justify-content: space-between; gap: 10px 20px; flex-wrap: wrap; margin: 2px 0 10px; }
+    .film-meta .pdf-links { margin-top: 0; flex: none; }
+    .film-role { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 0; min-width: 0; white-space: normal !important; line-height: 1.5 !important; }
+    .film-role .role-badge { flex: none; display: inline-flex; align-items: center; gap: 12px; font-size: 13px; font-weight: 600; color: #fff; white-space: nowrap; }
+    .film-role .role-badge::after { content: ""; width: 1px; height: 11px; background: rgba(255,255,255,.35); }
+    .film-role .role-list { font-size: 13.5px; color: #c4ccd8; text-wrap: balance; }
     .film-role .role-list i { font-style: normal; white-space: nowrap; }
     .ex-role { margin: 12px 0 0; }
-    .ex-role .role-list { font-size: clamp(13.5px, .95vw, 15px); }
+    .ex-role .role-badge, .ex-role .role-list { font-size: clamp(13.5px, .95vw, 15px); }
 
     .pdf-links { margin-top: 12px; font-size: 14px; }
 
@@ -596,7 +598,8 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 8px 14px 8px 12px;
+      padding: 6px 12px 6px 10px;
+      font-size: 13px;
       font-weight: 600;
       border: 1px solid rgba(255,255,255,.55);
       border-radius: 3px;
@@ -767,6 +770,8 @@
       .film-viewport { width: min(calc((100svh - 220px) * 1.7778 + 300px), calc(100% - 192px)); }
       .film:not([hidden]) { display: grid; grid-template-columns: minmax(0, 1fr) 300px; }
       .film-info { border-top: 0; border-left: 1px solid var(--line); padding: 18px 20px; overflow-y: auto; }
+      .film-role .role-badge::after { display: none; }
+      .film-role .role-badge { width: 100%; }
       .film-info h2 { font-size: 19px; }
       .film-info p { font-size: 14px; }
     }
@@ -1345,11 +1350,13 @@
                 <div class="film-info">
                   <h2>부담은 덜고, 보장은 길게. 카카오페이손해보험 휴대폰보험</h2>
                   <p class="film-duration">재생시간 50초</p>
-                  <p class="film-role"><span class="role-badge">개인 작업 · 기여도 100%</span><span class="role-list"><i>기획</i> · <i>3D 카메라 설계</i> · <i>AI 영상 생성</i> · <i>모션그래픽</i> · <i>합성</i> · <i>편집</i></span></p>
-                  <p>기기값 200만 원 시대, 수리비도 함께 오릅니다. 자기부담금은 10%부터 직접 고르고 보장은 최대 5년까지. 기존 보험보다 가볍고 편한 카카오페이손해보험 휴대폰보험을, 사고 직전으로 시간을 되감는 이야기로 담았습니다.</p>
-                  <div class="pdf-links">
-                    <a href="assets/works/01/detail/index.html" target="_blank" rel="noopener">기획안 열람 ↗</a>
+                  <div class="film-meta">
+                    <p class="film-role"><span class="role-badge">개인 작업 · 기여도 100%</span><span class="role-list"><i>기획</i> · <i>3D 카메라 설계</i> · <i>AI 영상 생성</i> · <i>모션그래픽</i> · <i>합성</i> · <i>편집</i></span></p>
+                    <div class="pdf-links">
+                      <a href="assets/works/01/detail/index.html" target="_blank" rel="noopener">기획안 열람 ↗</a>
+                    </div>
                   </div>
+                  <p>기기값 200만 원 시대, 수리비도 함께 오릅니다. 자기부담금은 10%부터 직접 고르고 보장은 최대 5년까지. 기존 보험보다 가볍고 편한 카카오페이손해보험 휴대폰보험을, 사고 직전으로 시간을 되감는 이야기로 담았습니다.</p>
                 </div>
               </article>
               <article class="film" id="film-1" role="tabpanel" aria-labelledby="film-tab-1" inert aria-hidden="true">
@@ -1359,11 +1366,13 @@
                 <div class="film-info">
                   <h2>하나의 공간에 담기는 일상, 기아 PV5 패신저</h2>
                   <p class="film-duration">재생시간 43초</p>
-                  <p class="film-role"><span class="role-badge">개인 작업 · 기여도 100%</span><span class="role-list"><i>기획</i> · <i>스토리보드</i> · <i>AI 영상 생성</i> · <i>편집</i></span></p>
-                  <p>딱딱한 승합차 이미지를 벗고 친근한 일상용 라이프스타일 차량으로 각인시키기 위해 기획했습니다. 기존 주행 광고 문법 대신 따뜻한 3D 애니메이션을 채택해 다채로운 공간의 유연성을 시각화했습니다.</p>
-                  <div class="pdf-links">
-                    <a href="assets/works/02/detail/index.html" target="_blank" rel="noopener">기획안 열람 ↗</a>
+                  <div class="film-meta">
+                    <p class="film-role"><span class="role-badge">개인 작업 · 기여도 100%</span><span class="role-list"><i>기획</i> · <i>스토리보드</i> · <i>3D 애니메이션 생성</i> · <i>편집</i></span></p>
+                    <div class="pdf-links">
+                      <a href="assets/works/02/detail/index.html" target="_blank" rel="noopener">기획안 열람 ↗</a>
+                    </div>
                   </div>
+                  <p>딱딱한 승합차 이미지를 벗고 친근한 일상용 라이프스타일 차량으로 각인시키기 위해 기획했습니다. 기존 주행 광고 문법 대신 따뜻한 3D 애니메이션을 채택해 다채로운 공간의 유연성을 시각화했습니다.</p>
                 </div>
               </article>
               <article class="film" id="film-2" role="tabpanel" aria-labelledby="film-tab-2" inert aria-hidden="true">
@@ -1373,11 +1382,13 @@
                 <div class="film-info">
                   <h2>Spotify Wrapped 2026</h2>
                   <p class="film-duration">재생시간 30초</p>
-                  <p class="film-role"><span class="role-badge">개인 작업 · 기여도 100%</span><span class="role-list"><i>기획</i> · <i>디자인</i> · <i>모션그래픽</i> · <i>편집</i></span></p>
-                  <p>2026 연말결산 공개를 알리는 컨셉 프로모션 영상입니다. 30초를 5개 구간으로 나누어 브랜드 각인부터 데이터 시각화, 다음 시즌 예고까지 연결했습니다.</p>
-                  <div class="pdf-links">
-                    <a href="assets/works/03/detail/index.html" target="_blank" rel="noopener">기획안 열람 ↗</a>
+                  <div class="film-meta">
+                    <p class="film-role"><span class="role-badge">개인 작업 · 기여도 100%</span><span class="role-list"><i>기획</i> · <i>디자인</i> · <i>모션그래픽</i> · <i>편집</i></span></p>
+                    <div class="pdf-links">
+                      <a href="assets/works/03/detail/index.html" target="_blank" rel="noopener">기획안 열람 ↗</a>
+                    </div>
                   </div>
+                  <p>2026 연말결산 공개를 알리는 컨셉 프로모션 영상입니다. 30초를 5개 구간으로 나누어 브랜드 각인부터 데이터 시각화, 다음 시즌 예고까지 연결했습니다.</p>
                 </div>
               </article>
               <article class="film" id="film-3" role="tabpanel" aria-labelledby="film-tab-3" inert aria-hidden="true">
@@ -1391,11 +1402,13 @@
                 <div class="film-info">
                   <h2>보이지 않는 위협, 간접흡연 · 금연 공익광고 시리즈</h2>
                   <p class="film-duration">재생시간 33초</p>
-                  <p class="film-role team"><span class="role-badge">3인 팀 프로젝트</span><span class="role-list"><i>프롬프트 설계</i> · <i>업스케일</i> · <i>엔딩 타이포</i> · <i>크레딧 관리</i> · <i>의견 조율</i></span></p>
-                  <p>잠자는 숲속의 공주와 백설공주를 현실의 가족 일상에 옮겨, 보이지 않는 간접흡연의 위협을 그린 금연 공익광고 시리즈입니다.</p>
-                  <div class="pdf-links">
-                    <a href="assets/works/04/detail/index.html" target="_blank" rel="noopener">기획안 열람 ↗</a>
+                  <div class="film-meta">
+                    <p class="film-role team"><span class="role-badge">3인 팀 프로젝트</span><span class="role-list"><i>프롬프트 설계</i> · <i>업스케일</i> · <i>엔딩 타이포</i> · <i>크레딧 관리</i> · <i>의견 조율</i></span></p>
+                    <div class="pdf-links">
+                      <a href="assets/works/04/detail/index.html" target="_blank" rel="noopener">기획안 열람 ↗</a>
+                    </div>
                   </div>
+                  <p>잠자는 숲속의 공주와 백설공주를 현실의 가족 일상에 옮겨, 보이지 않는 간접흡연의 위협을 그린 금연 공익광고 시리즈입니다.</p>
                 </div>
               </article>
             </div>
