@@ -71,14 +71,17 @@
 
   /* ---------- 2. 5단계 구성 ---------- */
   #arc .lead { margin-top: 4px; max-width: none; }
-  .arc-h { margin-top: clamp(28px, 4.5vh, 48px); display: flex; align-items: center; gap: 12px; font-family: var(--num); font-size: 13px; letter-spacing: .1em; color: var(--mute); }
+  .arc-h { margin-top: clamp(18px, 3vh, 32px); display: flex; align-items: center; gap: 12px; font-family: var(--num); font-size: 13px; letter-spacing: .1em; color: var(--mute); }
   .arc-h::after { content: ''; flex: 1; height: 1px; background: var(--line); }
-  .pts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 18px; }
-  .pt { background: var(--bg2); border-radius: 16px; border-top: 6px solid var(--lime); padding: clamp(22px, 2.6vh, 30px) clamp(22px, 1.8vw, 30px); display: flex; flex-direction: column; gap: 10px; }
-  .pt .pn { font-family: var(--num); font-size: 15px; color: var(--lime); letter-spacing: .06em; }
-  .pt h3 { margin: 0; font-size: clamp(19px, 1.45vw, 23px); font-weight: 900; line-height: 1.35; letter-spacing: -.02em; white-space: nowrap; }
-  .pt p { margin: 0; font-weight: 700; font-size: clamp(15px, 1.05vw, 17px); line-height: 1.65; color: #c9c6d0; }
-  .tools { display: flex; align-items: center; gap: 14px 34px; flex-wrap: wrap; margin-top: clamp(22px, 3.4vh, 36px); padding-top: 18px; border-top: 1px solid var(--line); }
+  #arc { padding-top: clamp(40px, 6vh, 64px); padding-bottom: clamp(40px, 6vh, 64px); }
+  .pts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+  .pt { background: var(--bg2); border-radius: 12px; overflow: hidden; border-top: 4px solid var(--lime); display: flex; flex-direction: column; }
+  .pt img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+  .pb { padding: clamp(14px, 2vh, 20px) clamp(16px, 1.4vw, 22px) clamp(16px, 2.2vh, 22px); display: flex; flex-direction: column; gap: 6px; }
+  .pt .pn { font-family: var(--num); font-size: 13px; color: var(--lime); letter-spacing: .06em; }
+  .pt h3 { margin: 0; font-size: clamp(16px, 1.25vw, 20px); font-weight: 900; line-height: 1.35; letter-spacing: -.02em; white-space: nowrap; }
+  .pt p { margin: 0; font-weight: 700; font-size: clamp(13px, .9vw, 15px); line-height: 1.6; color: #c9c6d0; }
+  .tools { display: flex; align-items: center; gap: 14px 34px; flex-wrap: wrap; margin-top: clamp(16px, 2.6vh, 28px); padding-top: 14px; border-top: 1px solid var(--line); }
   .tools .lb { font-family: var(--num); font-size: 13px; letter-spacing: .12em; color: var(--mute); }
   .tools span:not(.lb) { display: inline-flex; align-items: center; gap: 10px; font-weight: 900; font-size: 16px; }
   .tools img { width: 28px; height: 28px; object-fit: contain; border-radius: 6px; }
@@ -172,19 +175,21 @@
 
 <!-- 2. 개요: Wrapped란? + 기획·제작 포인트 + 툴 -->
 <section id="arc">
-  <div class="eyebrow">OVERVIEW</div>
-  <h2>Spotify Wrapped란?</h2>
-  <p class="lead">1년 동안 가장 많이 들은 노래·아티스트·장르를 세로 카드로 돌려주는 스포티파이의 연말결산.<br>그 2026년 공개를 알리는 30초 컨셉 광고입니다.</p>
-  <div class="arc-h"><span>PLANNING &amp; PRODUCTION</span></div>
-  <div class="pts">
-    <article class="pt"><span class="pn">01</span><h3>세로 UI의 16:9 와이드 재구성</h3><p>스마트폰에서 넘겨 보던 세로형 결산 카드 문법을 가로 광고 화면으로 확장해, 데이터 그래픽이 공간을 입체적으로 채우도록 설계했습니다.</p></article>
-    <article class="pt"><span class="pn">02</span><h3>공개 전 기대감을 높이는 티저 호흡</h3><p>개인별 결과를 나열하는 대신 “올해의 기록이 곧 공개된다”는 설렘을 전달하기 위해 빠른 비트 전환과 타이포그래피 리듬에 집중했습니다.</p></article>
-    <article class="pt"><span class="pn">03</span><h3>코드 기반 모션과 후반 합성의 결합</h3><p>정밀한 수치 변화와 반복적인 카드 모션은 코드로 구현하고, 후반 작업에서 리퀴드 전환과 사운드 싱크를 더해 30초의 밀도를 완성했습니다.</p></article>
-  </div>
-  <div class="tools"><span class="lb">TOOLS</span>
+  <div class="d-wrap">
+    <div class="eyebrow">OVERVIEW</div>
+    <h2>Spotify Wrapped란?</h2>
+    <p class="lead">1년 동안 가장 많이 들은 노래·아티스트·장르를 세로 카드로 돌려주는 스포티파이의 연말결산.<br>그 2026년 공개를 알리는 30초 컨셉 광고입니다.</p>
+    <div class="arc-h"><span>PLANNING &amp; PRODUCTION</span></div>
+    <div class="pts">
+    <article class="pt"><img src="media/pt1.jpg" width="1280" height="720" alt="세로 폰 UI와 장르 통계를 가로 화면에 배치한 장면" loading="lazy"><div class="pb"><span class="pn">01</span><h3>세로 UI의 16:9 와이드 재구성</h3><p>스마트폰에서 넘겨 보던 세로형 결산 카드 문법을 가로 광고 화면으로 확장해, 데이터 그래픽이 공간을 입체적으로 채우도록 설계했습니다.</p></div></article>
+    <article class="pt"><img src="media/pt2.jpg" width="1280" height="720" alt="역대 연말결산 커버가 이어지는 장면" loading="lazy"><div class="pb"><span class="pn">02</span><h3>공개 전 기대감을 높이는 티저 호흡</h3><p>개인별 결과를 나열하는 대신 “올해의 기록이 곧 공개된다”는 설렘을 전달하기 위해 빠른 비트 전환과 타이포그래피 리듬에 집중했습니다.</p></div></article>
+    <article class="pt"><img src="media/pt3.jpg" width="1280" height="720" alt="리퀴드 전환이 PLAY 타이포 위로 지나가는 장면" loading="lazy"><div class="pb"><span class="pn">03</span><h3>코드 기반 모션과 후반 합성의 결합</h3><p>정밀한 수치 변화와 반복적인 카드 모션은 코드로 구현하고, 후반 작업에서 리퀴드 전환과 사운드 싱크를 더해 30초의 밀도를 완성했습니다.</p></div></article>
+    </div>
+    <div class="tools"><span class="lb">TOOLS</span>
     <span><img src="../../../icons/photoshop.svg" alt="" width="28" height="28">Adobe Photoshop</span>
     <span><img src="../../../icons/after-effects.svg" alt="" width="28" height="28">Adobe After Effects</span>
     <span><img src="../../../icons/claude-code.svg" alt="" width="28" height="28">Claude Code</span>
+    </div>
   </div>
 </section>
 
