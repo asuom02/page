@@ -1006,6 +1006,20 @@
       margin-top: 4px;
     }
 
+    /* 수상 확인 버튼: 상장·발표 이미지를 확대창으로 */
+    .record-meta { display: flex; align-items: center; gap: 10px; margin-top: 4px; }
+    .record-meta small { margin-top: 0; }
+    .proof-btn {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 10px 4px 8px; border-radius: 999px; white-space: nowrap;
+      font: 600 12px/1 var(--font-sans); letter-spacing: -.01em; color: #fff; cursor: zoom-in;
+      background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.28);
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      transition: background .2s, color .2s, border-color .2s;
+    }
+    .proof-btn svg { width: 13px; height: 13px; }
+    .proof-btn:hover, .proof-btn:focus-visible { background: rgba(255,255,255,.92); color: #0c0d10; border-color: #fff; }
+
     /* 소프트웨어 */
     .tool-row {
       display: grid;
@@ -1521,7 +1535,7 @@
                       <time datetime="2024-06">2024.06</time>
                       <div class="record-info">
                         <h3>신문방송학 전공 경진대회 최우수상</h3>
-                        <small>원광대학교</small>
+                        <div class="record-meta"><small>원광대학교</small><button type="button" class="proof-btn" data-src="assets/awards/award-2024.jpg" data-w="1100" data-h="1551" data-title="2024.06 · 신문방송학 전공 경진대회 최우수상 상장" aria-label="2024.06 · 신문방송학 전공 경진대회 최우수상 상장 수상 확인"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 3v5h5M10 13h6M10 17h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>수상 확인</button></div>
                       </div>
                     </li>
                     <li>
@@ -1535,7 +1549,7 @@
                       <time datetime="2017-05">2017.05</time>
                       <div class="record-info">
                         <h3>FUNFUN UCC 영상 공모전 장려상</h3>
-                        <small>㈜포유디지탈</small>
+                        <div class="record-meta"><small>㈜포유디지탈</small><button type="button" class="proof-btn" data-src="assets/awards/award-2017.jpg" data-w="1392" data-h="1772" data-title="2017.05 · 제2회 FUNFUN UCC 영상 공모전 수상자 발표" aria-label="2017.05 · 제2회 FUNFUN UCC 영상 공모전 수상자 발표 수상 확인"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 3v5h5M10 13h6M10 17h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>수상 확인</button></div>
                       </div>
                     </li>
                   </ul>
@@ -2038,6 +2052,20 @@
         dialog.showModal();
         requestAnimationFrame(() => requestAnimationFrame(() => dialog.classList.add('is-open')));
       });
+
+      // 수상 확인: 상장·발표 이미지를 같은 확대창으로
+      document.querySelectorAll('.proof-btn').forEach(btn => btn.addEventListener('click', () => {
+        clearTimeout(closingTimer);
+        opener = btn;
+        dialogTitle.textContent = btn.dataset.title;
+        const img = new Image();
+        img.src = btn.dataset.src; img.width = +btn.dataset.w; img.height = +btn.dataset.h;
+        img.alt = btn.dataset.title;
+        dialogBody.replaceChildren(img);
+        document.body.classList.add('modal-open');
+        dialog.showModal();
+        requestAnimationFrame(() => requestAnimationFrame(() => dialog.classList.add('is-open')));
+      }));
 
       closeButton.addEventListener('click', closePhoto);
       dialog.addEventListener('cancel', (e) => { e.preventDefault(); closePhoto(); });
