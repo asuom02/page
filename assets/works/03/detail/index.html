@@ -70,19 +70,14 @@
   .sound:focus-visible, .frame:focus-visible, .lb-close:focus-visible { outline: 3px solid var(--lime); outline-offset: 3px; }
 
   /* ---------- 2. 5단계 구성 ---------- */
-  .wov { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.6fr) minmax(0, 1fr); gap: 16px; margin-top: 22px; }
-  .wb { background: var(--bg2); border-radius: 16px; padding: 20px 22px; display: flex; flex-direction: column; gap: 10px; }
-  .wb .wk { font-family: var(--num); font-size: 12px; letter-spacing: .12em; color: var(--mute); }
-  .wb p { margin: 0; font-weight: 700; font-size: clamp(15px, 1.15vw, 17px); line-height: 1.6; color: #d9d6de; }
-  .wb p b { color: var(--paper); }
-  .wb.main { border-top: 6px solid var(--lime); }
-  .wb.main .wk { color: var(--lime); }
-  .arc-h { margin-top: 28px; display: flex; align-items: center; gap: 12px; font-family: var(--num); font-size: 13px; letter-spacing: .1em; color: var(--mute); }
+  #arc .lead { margin-top: 4px; max-width: none; }
+  .arc-h { margin-top: clamp(28px, 4.5vh, 48px); display: flex; align-items: center; gap: 12px; font-family: var(--num); font-size: 13px; letter-spacing: .1em; color: var(--mute); }
   .arc-h::after { content: ''; flex: 1; height: 1px; background: var(--line); }
-  .arc { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
-  #arc .card .meta { padding: 12px 14px 14px; gap: 4px; }
-  #arc .card .name { font-size: 15px; }
-  #arc .card p { margin-top: 4px; font-size: 14px; }
+  .arc { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+  #arc .card { cursor: pointer; }
+  #arc .card .meta { padding: 14px 16px 16px; gap: 4px; }
+  #arc .card .name { font-size: 16px; }
+  #arc .card p { margin-top: 4px; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .card { background: var(--bg2); border-radius: 16px; overflow: hidden; border-top: 6px solid var(--c); display: flex; flex-direction: column; }
   .card video { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #000; }
   .card .meta { padding: 18px 18px 22px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
@@ -142,7 +137,6 @@
   .lb-close { position: absolute; right: 0; top: -46px; background: none; border: 0; color: var(--paper); font: 900 28px var(--kr); cursor: pointer; }
 
   @media (max-width: 1100px) {
-    .wov { grid-template-columns: minmax(0, 1fr); }
     .arc { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(250px, 72vw); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; }
     .card { scroll-snap-align: start; }
     .row4 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -182,12 +176,8 @@
 <section id="arc">
   <div class="eyebrow">OVERVIEW</div>
   <h2>Spotify Wrapped란?</h2>
-  <div class="wov">
-    <div class="wb"><span class="wk">SPOTIFY</span><p>세계 최대 규모의 음악 스트리밍 서비스.</p></div>
-    <div class="wb main"><span class="wk">WRAPPED · 연말결산</span><p>매년 연말, 1년 동안 <b>가장 많이 들은 노래·아티스트·장르</b>를 통계로 보여주고, 그해의 최애곡을 모은 <b>Top Songs 플레이리스트</b>를 자동으로 만들어 줍니다. 결과는 <b>숏폼처럼 넘겨 보는 세로 카드</b>로 공개되어 SNS 공유로 이어집니다.</p></div>
-    <div class="wb"><span class="wk">THIS PROJECT</span><p>2026 Wrapped 공개를 알리는 30초 컨셉 영상. 세로 카드로 넘겨 보던 결산 경험을 가로 광고 화면으로 옮겼습니다.</p></div>
-  </div>
-  <div class="arc-h"><span>30초 · 5개 구간으로 표현</span></div>
+  <p class="lead">1년 동안 가장 많이 들은 노래·아티스트·장르를 세로 카드로 돌려주는 스포티파이의 연말결산.<br>그 2026년 공개를 알리는 30초 컨셉 광고입니다.</p>
+  <div class="arc-h"><span>30초 · 5개 구간</span></div>
   <div class="arc" id="arcCards"></div>
 </section>
 
@@ -243,11 +233,11 @@
 
 <script>
   const SEC = [
-    { id: 'HOOK', c: 'var(--purple)', time: '0–5초', clip: 'hook', text: '로고와 PLAY 타이포그래피로 도입부 시선 집중' },
-    { id: 'BRIDGE', c: 'var(--lime)', time: '5–9초', clip: 'bridge', text: '리퀴드 와이프 전환과 함께 2026 키 비주얼 공개' },
-    { id: 'PROOF', c: 'var(--green)', time: '9–17초', clip: 'proof', text: '모바일 UI 모션으로 최애 곡 · 아티스트 · 음악 스타일 제시' },
-    { id: 'ARCHIVE', c: 'var(--orange)', time: '17–23초', clip: 'archive', text: '역대 연말결산 커버 스크롤 후 2026 커버 플립 공개' },
-    { id: 'CTA', c: 'var(--cobalt)', time: '23–30초', clip: 'cta', text: '2027 시즌 예고 카드와 재생 유도 버튼으로 마무리' },
+    { id: 'HOOK', c: 'var(--purple)', time: '0–5초', clip: 'hook', text: '로고와 PLAY로 시선 집중' },
+    { id: 'BRIDGE', c: 'var(--lime)', time: '5–9초', clip: 'bridge', text: '리퀴드 전환, 2026 키 비주얼' },
+    { id: 'PROOF', c: 'var(--green)', time: '9–17초', clip: 'proof', text: '최애 곡·아티스트를 UI 모션으로' },
+    { id: 'ARCHIVE', c: 'var(--orange)', time: '17–23초', clip: 'archive', text: '역대 커버 지나 2026 커버 공개' },
+    { id: 'CTA', c: 'var(--cobalt)', time: '23–30초', clip: 'cta', text: '2027 예고와 재생 버튼' },
   ];
   // 스토리보드: 타임코드 · 구간 · 화면 자막만
   const SHOTS = [
@@ -278,8 +268,16 @@
     <div class="meta"><span class="name">${s.id}</span><span class="time">${s.time}</span><p>${s.text}</p></div></article>`));
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduce) main.pause();
-  const io = new IntersectionObserver((es) => es.forEach((e) => (e.isIntersecting && !reduce ? e.target.play().catch(() => {}) : e.target.pause())), { threshold: 0.3 });
-  arc.querySelectorAll('video').forEach((v) => io.observe(v));
+  // 5개 구간: 평소엔 멈춘 장면, 마우스를 올리거나 누른 카드만 재생
+  arc.querySelectorAll('.card').forEach((card) => {
+    const v = card.querySelector('video');
+    v.preload = 'auto';
+    v.addEventListener('loadedmetadata', () => { v.currentTime = Math.min(2, v.duration / 2); }, { once: true });
+    const stop = () => { v.pause(); };
+    card.addEventListener('mouseenter', () => { if (!reduce) v.play().catch(() => {}); });
+    card.addEventListener('mouseleave', stop);
+    card.addEventListener('click', () => (v.paused ? v.play().catch(() => {}) : v.pause()));
+  });
 
   // 스토리보드 + 라이트박스
   const lb = document.getElementById('lb');
