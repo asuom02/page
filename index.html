@@ -809,6 +809,29 @@
       .film-info h2 { font-size: 18px; }
       .film-info p { font-size: 13px; }
       .pdf-links a { padding: 5px 9px; font-size: 12px; }
+      /* 모바일: 썸네일을 위 가로 한 줄로, 플레이어는 전체 폭, 설명칸은 짧게 */
+      #films { padding-top: 76px; }
+      #films .section-title { margin-bottom: 22px; }
+      .works-stage { flex-direction: column; align-items: stretch; gap: 30px; }
+      .player-hud { left: 4px; right: 4px; bottom: calc(100% + 9px); font-size: 10px; }
+      .film-role .role-badge::after { display: none; }
+      .film-role .role-badge { width: 100%; }
+      .thumbnails { flex: none; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 8px; }
+      .thumbnail { padding-bottom: 5px; }
+      .film-viewport { flex: none; width: 100%; }
+      .film-viewport::before { inset: -6px; --l: 12px; }
+      .film-info { padding: 10px 12px 12px; }
+      .film-info::before { margin-bottom: 4px; }
+      .film-title { gap: 4px 10px; margin-bottom: 3px; }
+      .film-info h2 { font-size: 17px; }
+      .film-info p { font-size: 12.5px; line-height: 1.55; }
+      .film-role { gap: 2px 8px; margin: 2px 0 6px; font-size: 12px; }
+      .film-play { width: 48px; height: 48px; margin: -24px 0 0 -24px; }
+      .film-play svg { width: 16px; height: 16px; margin-left: 3px; }
+      .film-play::after { inset: -5px; }
+      .film-play:hover::after { inset: -7px; }
+      .ep-switch { top: 8px; left: 8px; }
+      .ep-switch button { padding: 5px 10px; font-size: 11px; }
     }
     @media (prefers-reduced-motion: reduce) {
       .exhibition-image img { transition: none; }
