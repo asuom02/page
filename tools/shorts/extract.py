@@ -45,26 +45,48 @@ def main():
         if t not in cache:
             cache[t] = frame(t)
         Image.fromarray(cache[t][y0:y0 + h, x0:x0 + w]).resize((560, 560), Image.LANCZOS).save(f"{OUT}/cover_{y}.jpg", quality=94)
-    # 휴대폰 디스크: 8.9~16.8초, 원 중심 (638,560) 반지름 512
+    # 휴대폰 디스크: 8.9~16.8초. 원본 원은 중심 (637.5, 563), 반지름 508 (세 카드 공통)
     os.makedirs(f"{OUT}/disc", exist_ok=True)
-    cx, cy, r = 638, 560, 512
-    x0, y0, s = cx - r, cy - r, 2 * r
+    cx, cy, r = 637.5, 563.0, 508.0
+    s = 1040
+    x0, y0 = int(round(cx - s / 2)), int(round(cy - s / 2))
     raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", "8.9", "-t", "7.9", "-i", SRC,
                           "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True, check=True).stdout
     frames = np.frombuffer(raw, np.uint8).reshape(-1, 1080, 1920, 3)
-    m = Image.new("L", (s * 2, s * 2), 0)
-    ImageDraw.Draw(m).ellipse((4, 4, s * 2 - 4, s * 2 - 4), fill=255)
-    m = m.resize((s, s), Image.LANCZOS)
+    yy, xx = np.mgrid[0:s, 0:s].astype(float)
+    bg = np.array([12, 11, 16])
+
+    def fit_circle(fr):
+        """원 왼쪽 경계(자막이 없는 쪽)의 점들로 원을 맞춘다. 실패하면 기본값."""
+        diff = np.abs(fr.astype(int) - bg).sum(2) > 6
+        pts = []
+        for y in range(140, 1000, 20):
+            xs = np.where(diff[y, :640])[0]
+            if len(xs):
+                pts.append((xs[0], y))
+        if len(pts) < 20:
+            return cx, cy, r
+        P = np.array(pts, float)
+        A = np.c_[2 * P[:, 0], 2 * P[:, 1], np.ones(len(P))]
+        b = (P ** 2).sum(1)
+        (a, c, k), *_ = np.linalg.lstsq(A, b, rcond=None)
+        rr = np.sqrt(k + a * a + c * c)
+        res = np.abs(np.hypot(P[:, 0] - a, P[:, 1] - c) - rr).max()
+        if res > 3 or abs(rr - r) > 40 or abs(a - cx) > 40 or abs(c - cy) > 40:
+            return cx, cy, r
+        return a, c, rr
+
     for i, fr in enumerate(frames):
+        fx, fy, fr_r = fit_circle(fr)
         fr = fr.copy()
-        # 원 오른쪽으로 침범한 원본 자막(x>=1050)을 같은 행의 원 색으로 덮는다
-        fr[:, 1050:1160] = fr[:, 1046:1047]
+        # 원 오른쪽으로 들어온 원본 자막(x>=1050)은 같은 행의 원 안쪽 색(x=1040)으로 덮는다
+        fr[:, 1050:] = fr[:, 1040:1041]
         pad = np.zeros((s, s, 3), np.uint8)
         ys, ye = max(0, y0), min(1080, y0 + s)
         pad[ys - y0:ye - y0] = fr[ys:ye, x0:x0 + s]
-        im = Image.fromarray(pad).convert("RGBA")
-        im.putalpha(m)
-        im.save(f"{OUT}/disc/{i:04d}.png", compress_level=1)
+        dist = np.hypot(xx + x0 + 0.5 - fx, yy + y0 + 0.5 - fy)
+        alpha = (np.clip(fr_r - 0.5 - dist + 0.5, 0, 1) * 255).astype(np.uint8)
+        Image.fromarray(np.dstack([pad, alpha]), "RGBA").save(f"{OUT}/disc/{i:04d}.png", compress_level=1)
     print("disc frames", len(frames))
 
 
