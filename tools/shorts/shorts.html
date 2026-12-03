@@ -198,7 +198,7 @@ function bridge(t) {
   const out = E.inCubic(prog(t, 8.62, 8.93));
   blocks.forEach((e, i) => {
     const k = prog(t, 4.9 + i * 0.07, 4.9 + i * 0.07 + 0.6);
-    put(e, { x: e.p[0], y: e.p[1] - (1 - E.outBounce(k)) * 1500 + out * 1300 + wiggle(t, .4, 4, i) });
+    put(e, { x: e.p[0], y: e.p[1] + (1 - E.outBack(k)) * 1300 + out * 1300 + wiggle(t, .4, 4, i) });
   });
   put(s2cream, { x: 10, y: 1500 + out * 1300, s: E.outBack(prog(t, 5.4, 5.9)) });
   put(s2blob, { x: 905, y: 1430 + out * 1300, s: E.outBack(prog(t, 5.55, 6.05)), r: t * 20 });
