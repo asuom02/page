@@ -6,14 +6,14 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="윤동현 포트폴리오">
 <meta property="og:title" content="Spotify Wrapped 2026 — Concept Ad">
-<meta property="og:description" content="2026 연말결산 공개를 알리는 30초 컨셉 프로모션 영상 · 윤동현 포트폴리오">
+<meta property="og:description" content="2026 연말결산 공개를 알리는 30초 세로형(9:16) 숏폼 컨셉 광고 · 윤동현 포트폴리오">
 <meta property="og:url" content="https://asuom02.github.io/page/assets/works/03/detail/">
 <meta property="og:image" content="https://asuom02.github.io/page/assets/og/og-work03.jpg?v=20261202">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <title>Spotify Wrapped 2026 — Concept Ad</title>
-<meta name="description" content="2026 연말결산 공개를 알리는 컨셉 프로모션 영상">
+<meta name="description" content="2026 연말결산 공개를 알리는 세로형(9:16) 숏폼 컨셉 광고">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23121114'/%3E%3Cpath d='M12 9l12 7-12 7z' fill='%23d4ff3f'/%3E%3C/svg%3E">
 <style>
   @font-face { font-family: 'Archivo Expanded'; src: url(fonts/ArchivoExpanded-Black.ttf) format('truetype'); font-weight: 900; font-display: swap; }
@@ -53,11 +53,21 @@
     background: linear-gradient(90deg, rgba(18,17,20,0.96) 0%, rgba(18,17,20,0.88) 36%, rgba(18,17,20,0.5) 62%, rgba(18,17,20,0.2) 100%),
                 linear-gradient(0deg, var(--bg) 0%, rgba(18,17,20,0) 35%); }
   .cover-inner { position: relative; z-index: 2; max-width: 760px; }
+  /* 가로 화면: 9:16 영상을 오른쪽에 세로 프레임으로 세우고 제목은 왼쪽 */
+  @media (min-width: 900px) and (min-aspect-ratio: 1/1) {
+    .cover { justify-content: center; padding-bottom: clamp(72px, 11vh, 120px); }
+    .cover video { inset: auto; top: 50%; right: max(var(--pad), 6vw); left: auto; width: auto; height: min(84svh, 880px); aspect-ratio: 9 / 16;
+      transform: translateY(-50%); border-radius: 28px; box-shadow: 0 40px 100px rgba(0,0,0,0.55), 0 0 0 1px rgba(244,241,234,0.16); }
+    .cover::after { display: none; }
+    /* 제목이 오른쪽 세로 영상과 겹치지 않도록: 남는 폭 ÷ 제목 길이(약 11.6em) */
+    .cover .cover-inner h1 { font-size: clamp(34px, min(4.6vw, calc((100vw - min(84svh, 880px) * 0.5625 - 260px) / 11.6)), 96px); }
+  }
   .cover h1 { font-family: var(--num); font-weight: 900; font-size: clamp(40px, 7.6vw, 120px); line-height: 0.95; margin: 18px 0 22px; white-space: nowrap; overflow-wrap: normal; width: max-content; max-width: none; }
   .cover h1 em { font-style: normal; color: var(--lime); }
   @media (max-width: 640px) { .cover h1 em { display: block; } }
   .cover .one { font-size: clamp(18px, 1.9vw, 24px); font-weight: 900; margin: 0 0 24px; line-height: 1.45; }
-  .meta { margin: 0; display: flex; gap: 22px; font-family: var(--num); font-size: 15px; letter-spacing: 0.06em; color: var(--mute); }
+  .meta { margin: 0; display: flex; flex-wrap: wrap; gap: 8px 22px; font-family: var(--num); font-size: 15px; letter-spacing: 0.06em; color: var(--mute); }
+  .meta span { white-space: nowrap; }
   .meta span + span::before { content: ''; display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: var(--lime); margin: 0 22px 3px 0; vertical-align: middle; }
 
   /* 소리 버튼: 스크롤해도 오른쪽 아래에 고정 */
@@ -84,11 +94,11 @@
   .arc-h::after { content: ''; flex: 1; height: 1px; background: var(--line); }
   #arc { padding-top: clamp(40px, 6vh, 64px); padding-bottom: clamp(40px, 6vh, 64px); }
   .pts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
-  .pt { background: var(--bg2); border-radius: 12px; overflow: hidden; border-top: 4px solid var(--lime); display: flex; flex-direction: column; }
-  .pt img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+  .pt { background: var(--bg2); border-radius: 12px; overflow: hidden; border-top: 4px solid var(--lime); display: flex; align-items: stretch; }
+  .pt img { display: block; flex: none; width: 38%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; }
   .pb { padding: clamp(14px, 2vh, 20px) clamp(16px, 1.4vw, 22px) clamp(16px, 2.2vh, 22px); display: flex; flex-direction: column; gap: 6px; }
   .pt .pn { font-family: var(--num); font-size: 13px; color: var(--lime); letter-spacing: .06em; }
-  .pt h3 { margin: 0; font-size: clamp(16px, 1.25vw, 20px); font-weight: 900; line-height: 1.35; letter-spacing: -.02em; white-space: nowrap; }
+  .pt h3 { margin: 0; font-size: clamp(16px, 1.25vw, 20px); font-weight: 900; line-height: 1.35; letter-spacing: -.02em; }
   .pt p { margin: 0; font-weight: 700; font-size: clamp(13px, .9vw, 15px); line-height: 1.6; color: #c9c6d0; }
   .tools { display: flex; align-items: center; gap: 14px 34px; flex-wrap: wrap; margin-top: clamp(16px, 2.6vh, 28px); padding-top: 14px; border-top: 1px solid var(--line); }
   .tools .lb { font-family: var(--num); font-size: 13px; letter-spacing: .12em; color: var(--mute); }
@@ -107,10 +117,10 @@
   .chipc { display: flex; align-items: center; gap: 10px; font-family: var(--num); font-size: 15px; color: var(--paper); }
   .chipc i { flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px rgba(244,241,234,0.18); }
 
-  /* ---------- 4. 스토리보드: 한 페이지 안에서 4컷(2×2)씩 3장 가로 슬라이드 ---------- */
+  /* ---------- 4. 스토리보드: 한 페이지 안에서 세로(9:16) 4컷 한 줄씩 3장 가로 슬라이드 ---------- */
   #storyboard { padding-top: clamp(28px, 5vh, 48px); padding-bottom: clamp(20px, 3vh, 32px); }
-  /* 폭 = 2×2 그리드와 머리글·하단 줄이 한 화면에 들어오는 최대 폭 */
-  .sb-wrap { width: min(100%, calc((100svh - 300px) * 1.74)); margin: 0 auto; flex: 1; display: flex; flex-direction: column; justify-content: center; }
+  /* 폭 = 세로 4컷 한 줄과 머리글·캡션·하단 줄이 한 화면에 들어오는 최대 폭 */
+  .sb-wrap { width: min(100%, calc((100svh - 380px) * 2.25 + 72px)); margin: 0 auto; flex: 1; display: flex; flex-direction: column; justify-content: center; }
   .sb-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
   .sb-head h2 { margin-bottom: 0; }
   .ctrl { display: flex; align-items: center; gap: 18px; }
@@ -128,34 +138,34 @@
   .sb-view { overflow: hidden; margin-top: 22px; }
   .sb-track { display: flex; transition: transform .7s cubic-bezier(.65, 0, .35, 1); }
   .sb-page { flex: 0 0 100%; min-width: 0; }
-  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 28px; }
+  .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px 24px; }
   .frame { border: 0; padding: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: zoom-in; min-width: 0; }
-  .frame img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 12px; transition: opacity .25s; }
+  .frame img { display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 12px; box-shadow: 0 0 0 1px rgba(244,241,234,0.12); transition: opacity .25s; }
   .frame:hover img { opacity: .8; }
-  .frame .capl { display: flex; align-items: baseline; gap: 12px; margin-top: 12px; min-width: 0; }
+  .frame .capl { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin-top: 12px; min-width: 0; }
   .frame .n { font-family: var(--num); font-size: 15px; color: var(--lime); }
   .frame .tc { font-family: var(--num); font-size: 12px; color: var(--mute); }
-  .frame .cp { font-weight: 700; font-size: 18px; color: var(--paper); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .frame .cp { flex: 1 0 100%; font-weight: 700; font-size: 16px; line-height: 1.4; color: var(--paper); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   .sb-foot { margin-top: 22px; padding-top: 16px; border-top: 1px solid rgba(244,241,234,0.12); }
   .disc { margin: 0; font-weight: 700; font-size: 15px; color: #b9b6be; text-align: center; }
   @media (prefers-reduced-motion: reduce) { .sb-track { transition: none; } }
-  dialog { border: 0; padding: 0; background: transparent; color: var(--paper); max-width: min(1200px, 94vw); width: 100%; }
+  dialog { border: 0; padding: 0; background: transparent; color: var(--paper); max-width: min(94vw, calc((100svh - 140px) * 9 / 16)); width: 100%; overflow: visible; }
   dialog::backdrop { background: rgba(10,10,12,0.92); }
-  dialog img { width: 100%; border-radius: 12px; }
+  dialog img { width: 100%; border-radius: 12px; box-shadow: 0 0 0 1px rgba(244,241,234,0.12); }
   .lb-cap { margin-top: 14px; font-weight: 700; font-size: 16px; }
   .lb-cap .tc { font-family: var(--num); color: var(--lime); margin-right: 12px; }
   .lb-close { position: absolute; right: 0; top: -46px; background: none; border: 0; color: var(--paper); font: 900 28px var(--kr); cursor: pointer; }
 
   @media (max-width: 1100px) {
     .pts { grid-template-columns: minmax(0, 1fr); }
-    .pt h3 { white-space: normal; }
+    .pt img { width: min(34%, 200px); }
     .row4 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .row4 figure:first-child { grid-column: 1 / -1; }
     .chips { justify-content: flex-start; }
     .ctrl { display: none; }
     .sb-track { display: grid; gap: 20px; transform: none !important; }
   }
-  @media (max-width: 560px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 560px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 560px) {
     .palette { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .cover::after { background: linear-gradient(0deg, rgba(18,17,20,0.95) 0%, rgba(18,17,20,0.75) 45%, rgba(18,17,20,0.2) 100%); }
@@ -168,12 +178,12 @@
 
 <!-- 1. 표지 + 개요 + 메인 영상 (배경 재생) -->
 <section class="cover" id="cover">
-  <video id="main" src="../video.mp4" poster="media/poster.jpg" autoplay muted loop playsinline aria-label="메인 광고 영상"></video>
+  <video id="main" src="../shorts.mp4" poster="media/poster_v.jpg" autoplay muted loop playsinline aria-label="9:16 숏폼 광고 영상"></video>
   <div class="cover-inner">
-    <div class="eyebrow">CONCEPT AD · MOTION GRAPHIC</div>
+    <div class="eyebrow">CONCEPT AD · SHORT-FORM</div>
     <h1>SPOTIFY<br>WRAPPED <em>2026</em></h1>
-    <p class="one">2026 연말결산 공개를 알리는 컨셉 프로모션 영상</p>
-    <p class="meta"><span>30초</span><span>16:9</span></p>
+    <p class="one">2026 연말결산 공개를 알리는 숏폼 컨셉 광고</p>
+    <p class="meta"><span>30초</span><span>9:16</span><span>SHORTS · REELS</span></p>
   </div>
 </section>
 <button class="sound" id="sound" aria-pressed="false" aria-label="메인 영상 소리 켜기">
@@ -187,12 +197,12 @@
   <div class="d-wrap">
     <div class="eyebrow">PLANNING</div>
     <h2>기획 의도</h2>
-    <p class="lead">1년 동안 가장 많이 들은 노래·아티스트·장르를 세로 카드로 돌려주는 스포티파이의 연말결산.<br>그 2026년 공개를 알리는 30초 컨셉 광고입니다.</p>
+    <p class="lead">1년 동안 가장 많이 들은 노래·아티스트·장르를 세로 카드로 돌려주는 스포티파이의 연말결산.<br>그 2026년 공개를, 결산 카드와 같은 세로 화면으로 알리는 30초 숏폼 광고입니다.</p>
     <div class="arc-h"><span>3 POINTS</span></div>
     <div class="pts">
-    <article class="pt"><img src="media/pt1.jpg" width="1280" height="720" alt="세로 폰 UI와 장르 통계를 가로 화면에 배치한 장면" loading="lazy"><div class="pb"><span class="pn">01</span><h3>세로 UI의 16:9 와이드 재구성</h3><p>스마트폰에서 넘겨 보던 세로형 결산 카드 문법을 가로 광고 화면으로 확장해, 데이터 그래픽이 공간을 입체적으로 채우도록 설계했습니다.</p></div></article>
-    <article class="pt"><img src="media/pt2.jpg" width="1280" height="720" alt="역대 연말결산 커버가 이어지는 장면" loading="lazy"><div class="pb"><span class="pn">02</span><h3>공개 전 기대감을 높이는 티저 호흡</h3><p>개인별 결과를 나열하는 대신 “올해의 기록이 곧 공개된다”는 설렘을 전달하기 위해 빠른 비트 전환과 타이포그래피 리듬에 집중했습니다.</p></div></article>
-    <article class="pt"><img src="media/pt3.jpg" width="1280" height="720" alt="리퀴드 전환이 PLAY 타이포 위로 지나가는 장면" loading="lazy"><div class="pb"><span class="pn">03</span><h3>코드 기반 모션과 후반 합성의 결합</h3><p>정밀한 수치 변화와 반복적인 카드 모션은 코드로 구현하고, 후반 작업에서 리퀴드 전환과 사운드 싱크를 더해 30초의 밀도를 완성했습니다.</p></div></article>
+    <article class="pt"><img src="media/pt1v.jpg" width="540" height="960" alt="위에 2026 Wrapped 연말결산 타이포, 아래에 컬러 블록이 화면 끝까지 채워진 세로 장면" loading="lazy"><div class="pb"><span class="pn">01</span><h3>9:16 숏폼 화면에 맞춘 재설계</h3><p>16:9 본편을 잘라 붙이지 않고 장면마다 세로 구도를 새로 짰습니다. 한 화면에 메시지 하나, 화면 폭을 채우는 타이포, 하단 자막·버튼 영역을 피한 배치로 숏츠·릴스 피드에 맞췄습니다.</p></div></article>
+    <article class="pt"><img src="media/pt2v.jpg" width="540" height="960" alt="역대 연말결산 커버가 세로로 넘어가 2025 커버에 멈춘 장면" loading="lazy"><div class="pb"><span class="pn">02</span><h3>공개 전 기대감을 높이는 티저 호흡</h3><p>개인별 결과를 나열하는 대신 “올해의 기록이 곧 공개된다”는 설렘을 전하려고, 역대 커버가 세로로 빠르게 넘어가는 전환과 비트에 맞춘 타이포 리듬에 집중했습니다.</p></div></article>
+    <article class="pt"><img src="media/pt3v.jpg" width="540" height="960" alt="위아래로 쌓은 20·26 사이에 2026 커버가 끼어 있는 세로 장면" loading="lazy"><div class="pb"><span class="pn">03</span><h3>코드로 렌더링한 세로 모션</h3><p>타이포와 도형은 벡터로 다시 그리고, 장면 타임라인을 코드로 짜서 프레임 단위로 렌더링했습니다. 전환은 원본 사운드의 비트에 맞추고, 휴대폰 UI는 기존 영상에서 떼어 와 합성했습니다.</p></div></article>
     </div>
     <div class="tools"><span class="lb">TOOLS</span>
     <span><img src="../../../icons/photoshop.svg" alt="" width="28" height="28">Adobe Photoshop</span>
@@ -225,7 +235,7 @@
   </div>
 </section>
 
-<!-- 4. 스토리보드: 한 페이지에서 4컷씩 3장 가로 슬라이드 (휠·화살표·막대) -->
+<!-- 4. 스토리보드: 세로 4컷씩 3장 가로 슬라이드 (휠·화살표·막대) -->
 <section id="storyboard">
   <div class="sb-wrap">
     <div class="sb-head">
@@ -260,15 +270,15 @@
     { id: 'ARCHIVE', c: 'var(--orange)', time: '17–23초', clip: 'archive', text: '역대 커버 지나 2026 커버 공개' },
     { id: 'CTA', c: 'var(--cobalt)', time: '23–30초', clip: 'cta', text: '2027 예고와 재생 버튼' },
   ];
-  // 스토리보드: 타임코드 · 구간 · 화면 자막만
+  // 스토리보드(9:16 숏폼): 타임코드 · 구간 · 화면 자막만. 컷 이미지는 frames/s{초}.jpg
   const SHOTS = [
-    [0.5, 'HOOK', '스포티파이 로고'], [3.3, 'HOOK', '멈추지 않았던 당신의 1년'], [6.6, 'BRIDGE', 'Spotify가 다 기록해 뒀어요'], [8.3, 'BRIDGE', '2026 Wrapped 연말결산'],
-    [10.7, 'PROOF', '2026 나의 최애 곡'], [13.3, 'PROOF', '가장 많이 찾은 아티스트'], [15.7, 'PROOF', '한눈에 보는 내 음악 스타일'], [17.9, 'ARCHIVE', '올해도 어김없이 돌아온 이 순간'],
-    [21.6, 'ARCHIVE', '2026년, 나만의 플레이리스트를 열어보세요'], [24.95, 'CTA', '미공개 2027 커버'], [26.8, 'CTA', '내년에도 함께해요!'], [29.0, 'CTA', '로고'],
+    [0.6, 'HOOK', '스포티파이 로고'], [3.4, 'HOOK', 'PLAY · 멈추지 않았던 당신의 1년'], [6.1, 'BRIDGE', 'Spotify가 다 기록해 뒀어요'], [8.2, 'BRIDGE', '2026 Wrapped 연말결산'],
+    [10.7, 'PROOF', '01/03 2026 나의 최애 곡'], [13.3, 'PROOF', '02/03 가장 많이 찾은 아티스트'], [15.7, 'PROOF', '03/03 한눈에 보는 내 음악 스타일'], [17.5, 'ARCHIVE', '올해도 어김없이 돌아온 이 순간'],
+    [21.6, 'ARCHIVE', '2026년, 나만의 플레이리스트를 열어보세요'], [23.8, 'CTA', '미공개 2027 커버'], [26.8, 'CTA', '내년에도 함께해요! · 재생 버튼'], [29.0, 'CTA', '로고'],
   ];
   const color = (id) => SEC.find((s) => s.id === id).c;
   const tc = (t) => `00:${t.toFixed(1).padStart(4, '0')}`;
-  const fname = (t) => (Number.isInteger(t) ? t.toFixed(1) : String(t)); // 29.0 → "29.0" (파일명 t29.0.jpg)
+  const fname = (t) => (Number.isInteger(t) ? t.toFixed(1) : String(t)); // 29.0 → "29.0" (파일명 s29.0.jpg)
 
   // 소리 버튼 (화면 오른쪽 아래 고정) — 처음 켤 때 영상을 처음부터
   const main = document.getElementById('main'), snd = document.getElementById('sound');
@@ -292,14 +302,14 @@
     SHOTS.slice(from, from + 4).forEach(([t, , copy], k) => {
       const i = from + k, n = String(i + 1).padStart(2, '0');
       grid.insertAdjacentHTML('beforeend', `<button class="frame" data-i="${i}">
-        <img src="frames/t${fname(t)}.jpg" alt="${n} ${copy}" loading="lazy">
+        <img src="frames/s${fname(t)}.jpg" alt="${n} ${copy}" loading="lazy">
         <span class="capl"><span class="n">${n}</span><span class="tc">${tc(t)}</span><span class="cp">${copy}</span></span></button>`);
     });
     grid.addEventListener('click', (e) => {
       const f = e.target.closest('.frame'); if (!f) return;
       const [t, , copy] = SHOTS[+f.dataset.i];
       const img = document.getElementById('lbImg');
-      img.src = `frames/t${fname(t)}.jpg`; img.alt = copy;
+      img.src = `frames/s${fname(t)}.jpg`; img.alt = copy;
       document.getElementById('lbCap').innerHTML = `<span class="tc">${String(+f.dataset.i + 1).padStart(2, '0')} · ${tc(t)}</span>${copy}`;
       lb.showModal();
     });

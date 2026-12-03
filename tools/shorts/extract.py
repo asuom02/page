@@ -23,15 +23,30 @@ def luma_key(arr, lo=28, gain=4.0):
     return Image.fromarray(np.dstack([arr, a]), "RGBA")
 
 
+def circle_icon(arr, pad=0):
+    """초록 원 아이콘: 밝기 키 대신 원 모양 그대로 잘라 안쪽 검은 줄·삼각형이 비치지 않게 한다."""
+    g = (arr[:, :, 1].astype(int) - arr[:, :, 0]) > 60
+    ys, xs = np.where(g)
+    cx, cy = (xs.min() + xs.max() + 1) / 2, (ys.min() + ys.max() + 1) / 2
+    r = max(xs.max() + 1 - xs.min(), ys.max() + 1 - ys.min()) / 2 - 0.5
+    yy, xx = np.mgrid[0:arr.shape[0], 0:arr.shape[1]]
+    a = np.clip(r - np.hypot(xx + 0.5 - cx, yy + 0.5 - cy) + 0.5, 0, 1)
+    return a
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     # 로고
-    f = frame(3.0)
-    luma_key(f[340:583, 346:590]).save(f"{OUT}/icon_spotify.png")
-    f = frame(4.4)
-    luma_key(f[340:583, 346:590]).save(f"{OUT}/icon_play.png")
-    f = frame(29.5)
-    luma_key(f[410:670, 580:1362]).save(f"{OUT}/logo_end.png")
+    for t, name in ((3.0, "icon_spotify"), (4.4, "icon_play")):
+        c = frame(t)[340:583, 346:590]
+        Image.fromarray(np.dstack([c, (circle_icon(c) * 255).astype(np.uint8)]), "RGBA").save(f"{OUT}/{name}.png")
+    # 엔딩 로고: 아이콘은 원 모양으로, 워드마크는 밝기 키로
+    c = frame(29.5)[410:670, 580:1362]
+    word = np.clip((c.max(2).astype(float) - 28) * 4, 0, 255) / 255
+    ic = circle_icon(c[:, :270])
+    a = word.copy()
+    a[:, :270] = np.maximum(a[:, :270], ic)
+    Image.fromarray(np.dstack([c, (a * 255).astype(np.uint8)]), "RGBA").save(f"{OUT}/logo_end.png")
     # 역대 커버 (연도, 시각, x, y, w, h)
     covers = [
         (2016, 17.4, 758, 400, 378, 376), (2017, 17.4, 1183, 455, 300, 300),
