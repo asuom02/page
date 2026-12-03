@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>Spotify Wrapped 2026 · Shorts</title>
+<style>
+  @font-face { font-family: 'Archivo Expanded'; src: url(../../assets/works/03/detail/fonts/ArchivoExpanded-Black.ttf) format('truetype'); font-weight: 900; }
+  @font-face { font-family: 'Pretendard'; src: url(../../assets/works/03/detail/fonts/Pretendard-Black.woff2) format('woff2'); font-weight: 900; }
+  @font-face { font-family: 'Pretendard'; src: url(../../assets/works/03/detail/fonts/Pretendard-Bold.woff2) format('woff2'); font-weight: 700; }
+  @font-face { font-family: 'Pretendard'; src: url(../../assets/works/03/detail/fonts/Pretendard-Regular.woff2) format('woff2'); font-weight: 400; }
+  :root {
+    --bg: #121114; --paper: #f4f1ea; --lime: #d4ff3f; --purple: #8f6bff; --violet: #8e3bff;
+    --lilac: #c9b8ff; --orange: #ff5a1f; --cobalt: #3d5bff; --green: #1ed760; --mute: #9a97a4; --dim: #5f5c68; --line: #2e2c34;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; background: var(--bg); overflow: hidden; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
+  .scene { position: absolute; inset: 0; display: none; }
+  .abs { position: absolute; left: 0; top: 0; will-change: transform; }
+  .dots { background-image: radial-gradient(rgba(0,0,0,0.22) 2.2px, transparent 2.8px); background-size: 15px 15px; }
+  .kr { font-family: 'Pretendard'; font-weight: 900; color: var(--paper); letter-spacing: -0.02em; white-space: nowrap; }
+  .en { font-family: 'Archivo Expanded'; font-weight: 900; color: var(--paper); white-space: nowrap; letter-spacing: -0.01em; }
+  .ch { display: inline-block; will-change: transform; white-space: pre; }
+  .wipe { position: absolute; left: -120px; width: 1320px; height: 2300px; border-radius: 48% 52% 50% 50% / 9% 11% 10% 8%; display: none; }
+  .cover { position: absolute; width: 620px; height: 620px; border-radius: 14px; overflow: hidden; box-shadow: 0 30px 60px rgba(0,0,0,0.55); }
+  .cover img { width: 100%; height: 100%; display: block; }
+  .plus { position: absolute; width: 28px; height: 28px; }
+  .plus::before, .plus::after { content: ''; position: absolute; background: var(--purple); border-radius: 2px; }
+  .plus::before { left: 11px; top: 0; width: 6px; height: 28px; }
+  .plus::after { top: 11px; left: 0; height: 6px; width: 28px; }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<script>
+const B = '.build/';
+const T = { B: 4.8, C: 8.933, C2: 11.65, C3: 14.15, D: 16.733, E: 19.967, F: 22.967, G: 28.133, END: 30 };
+
+// ---------- 유틸 ----------
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const lerp = (a, b, k) => a + (b - a) * k;
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const E = {
+  outCubic: k => 1 - Math.pow(1 - k, 3),
+  inCubic: k => k * k * k,
+  inOutCubic: k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2,
+  outExpo: k => k === 1 ? 1 : 1 - Math.pow(2, -10 * k),
+  outBack: k => { const c = 1.9; return 1 + (c + 1) * Math.pow(k - 1, 3) + c * Math.pow(k - 1, 2); },
+  inOutQuint: k => k < .5 ? 16 * k ** 5 : 1 - Math.pow(-2 * k + 2, 5) / 2,
+  outBounce: k => { const n = 7.5625, d = 2.75;
+    if (k < 1 / d) return n * k * k; if (k < 2 / d) return n * (k -= 1.5 / d) * k + .75;
+    if (k < 2.5 / d) return n * (k -= 2.25 / d) * k + .9375; return n * (k -= 2.625 / d) * k + .984375; },
+};
+function el(parent, tag, cls, css, html) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (css) Object.assign(e.style, css);
+  if (html !== undefined) e.innerHTML = html;
+  parent.appendChild(e);
+  return e;
+}
+// 중심 좌표(cx, cy) 기준 배치
+function put(e, { x = 0, y = 0, s = 1, sx, sy, r = 0, o = 1, blur = 0 } = {}) {
+  e.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%) rotate(${r}deg) scale(${sx ?? s}, ${sy ?? s})`;
+  e.style.opacity = o;
+  e.style.filter = blur > 0.05 ? `blur(${blur}px)` : 'none';
+}
+function img(parent, src, w) { const i = el(parent, 'img', 'abs', { width: w + 'px' }); i.src = B + src; return i; }
+function rect(parent, w, h, bg, radius = 18, dots = true) {
+  return el(parent, 'div', 'abs' + (dots ? ' dots' : ''), { width: w + 'px', height: h + 'px', background: bg, borderRadius: radius + 'px' });
+}
+// 글자 단위로 쪼갠 텍스트 줄
+function line(parent, text, cls, size, color, align = 'left') {
+  const d = el(parent, 'div', 'abs ' + cls, { fontSize: size + 'px', lineHeight: 1, color: color || '' });
+  d.chars = [...text].map(c => el(d, 'span', 'ch', null, c === ' ' ? ' ' : c));
+  d.align = align;
+  return d;
+}
+// 줄 등장: 글자별로 아래에서 올라오며 나타남
+function revealChars(d, t, t0, step = 0.035, dur = 0.32, dy = 70) {
+  d.chars.forEach((c, i) => {
+    const k = prog(t, t0 + i * step, t0 + i * step + dur);
+    const e = E.outCubic(k);
+    c.style.transform = `translateY(${(1 - e) * dy}px)`;
+    c.style.opacity = k > 0 ? clamp(k * 2.2) : 0;
+  });
+}
+function hideChars(d, t, t0, step = 0.02, dur = 0.18, dy = -60) {
+  if (t < t0) return;
+  d.chars.forEach((c, i) => {
+    const k = E.inCubic(prog(t, t0 + i * step, t0 + i * step + dur));
+    c.style.transform = `translateY(${k * dy}px)`;
+    c.style.opacity = 1 - k;
+  });
+}
+// 왼쪽 정렬(x는 왼쪽 끝), y는 줄 중심
+function placeLine(d, x, y, extra = {}) {
+  const w = d.offsetWidth;
+  const cx = d.align === 'center' ? x : x + w / 2;
+  put(d, { x: cx, y, ...extra });
+}
+function fit(d, maxW) {
+  const w = d.offsetWidth;
+  if (w > maxW) d.style.fontSize = (parseFloat(d.style.fontSize) * maxW / w) + 'px';
+}
+const stage = document.getElementById('stage');
+const scenes = {};
+function scene(name) { return scenes[name] = el(stage, 'div', 'scene'); }
+const wiggle = (t, f, a, ph = 0) => Math.sin(t * f * Math.PI * 2 + ph) * a;
+
+// ---------- 1. HOOK ----------
+const s1 = scene('hook');
+const s1purple = rect(s1, 210, 210, 'var(--violet)', 22);
+const s1bar = rect(s1, 230, 62, 'var(--orange)', 6);
+const s1pill = rect(s1, 62, 300, 'var(--cobalt)', 31, false);
+const s1L = el(s1, 'div', 'abs', { width: '190px', height: '190px', borderLeft: '46px solid var(--orange)', borderBottom: '46px solid var(--orange)' });
+const s1semi = el(s1, 'div', 'abs dots', { width: '620px', height: '620px', borderRadius: '50%', background: 'var(--cobalt)' });
+const s1quarter = el(s1, 'div', 'abs dots', { width: '640px', height: '640px', borderRadius: '50%', background: 'var(--violet)' });
+const s1grid = el(s1, 'div', 'abs', { width: '90px', height: '90px', backgroundImage: 'radial-gradient(var(--orange) 3px, transparent 3.6px)', backgroundSize: '18px 18px' });
+const s1plus = [[150, 420], [940, 330], [120, 1130], [990, 1210]].map(p => { const e = el(s1, 'div', 'plus'); e.p = p; return e; });
+const s1icon = img(s1, 'icon_spotify.png', 290);
+const s1play = img(s1, 'icon_play.png', 262);
+const s1word = el(s1, 'div', 'abs en', { fontSize: '250px', lineHeight: 1 });
+const s1letters = [...'PLAY'].map(c => el(s1word, 'span', 'ch', null, c));
+const s1sub1 = line(s1, '멈추지 않았던', 'kr', 104, null, 'center');
+const s1sub2 = line(s1, '당신의 1년', 'kr', 104, null, 'center');
+const s1disc = el(s1, 'div', 'abs', { font: "400 27px Pretendard", color: 'var(--dim)', whiteSpace: 'nowrap' }, 'Concept work · 공식 스포티파이 광고가 아닙니다');
+
+function hook(t) {
+  // 아이콘: 화면 가운데 등장 → 위로 올라가며 PLAY 자리 마련
+  const pop = E.outBack(prog(t, 0.05, 0.5));
+  const up = E.inOutCubic(prog(t, 0.72, 1.05));
+  const iy = lerp(900, 560, up), is = lerp(1, 0.78, up) * pop;
+  const flip = prog(t, 3.82, 4.06);
+  const fs = flip < .5 ? 1 - flip * 2 : 0, ps = flip < .5 ? 0 : (flip - .5) * 2;
+  put(s1icon, { x: 540, y: iy + wiggle(t, .5, 6), s: is * Math.max(fs, 0.0001), sy: is, o: pop > 0 ? 1 : 0 });
+  s1icon.style.transform = `translate(540px, ${iy + wiggle(t, .5, 6)}px) translate(-50%, -50%) scale(${is * fs}, ${is})`;
+  s1play.style.transform = `translate(540px, ${iy + wiggle(t, .5, 6)}px) translate(-50%, -50%) scale(${is * E.outBack(ps)}, ${is})`;
+  s1play.style.opacity = ps > 0 ? 1 : 0;
+  // PLAY 한 글자씩
+  fit(s1word, 960);
+  s1letters.forEach((c, i) => {
+    const k = prog(t, 1.0 + i * 0.25, 1.0 + i * 0.25 + 0.22);
+    c.style.opacity = k > 0 ? 1 : 0;
+    c.style.transform = `translateY(${(1 - E.outBack(k)) * 50}px) scale(${lerp(1.35, 1, E.outCubic(k))})`;
+  });
+  put(s1word, { x: 540, y: 880 });
+  // 부제
+  revealChars(s1sub1, t, 2.0, 0.045);
+  revealChars(s1sub2, t, 2.3, 0.045);
+  placeLine(s1sub1, 540, 1090); placeLine(s1sub2, 540, 1215);
+  // 장식: 가장자리로 번지게
+  const d = (a, dur = 0.55) => E.outBack(prog(t, a, a + dur));
+  put(s1purple, { x: 365, y: 500, r: -10 + wiggle(t, .3, 3), s: d(1.9) });
+  put(s1bar, { x: 800 + (1 - d(2.05)) * 500, y: 470 });
+  put(s1pill, { x: 1005, y: 560 + (1 - d(2.15)) * -900, r: 16 });
+  put(s1L, { x: 155 - (1 - d(2.25)) * 300, y: 1450 });
+  put(s1semi, { x: 560, y: 1860 + (1 - E.outCubic(prog(t, 2.35, 2.95))) * 500 });
+  put(s1quarter, { x: 1080 + (1 - d(2.45)) * 400, y: 1700 });
+  put(s1grid, { x: 900, y: 1500, o: prog(t, 2.6, 2.8) });
+  s1plus.forEach((e, i) => put(e, { x: e.p[0], y: e.p[1], s: E.outBack(prog(t, 2.2 + i * .1, 2.6 + i * .1)), r: t * 40 }));
+  put(s1disc, { x: 540, y: 170, o: prog(t, 0.3, 0.8) * 0.9 });
+}
+
+// ---------- 2. BRIDGE ----------
+const s2 = scene('bridge');
+const s2logo = img(s2, 'logo_end.png', 200);
+const blocks = [
+  [60, 1180, 250, 250, 'var(--lime)'], [60, 1460, 250, 600, 'var(--purple)'],
+  [340, 1300, 250, 250, 'var(--orange)'], [340, 1580, 250, 500, 'var(--lilac)'],
+  [620, 1400, 250, 250, 'var(--cobalt)'], [620, 1680, 250, 400, 'var(--orange)'],
+  [900, 1550, 250, 520, 'var(--lime)'],
+].map(([x, y, w, h, c], i) => { const e = rect(s2, w, h, c, 20); e.p = [x + w / 2, y + h / 2]; return e; });
+const s2cream = el(s2, 'div', 'abs', { width: '230px', height: '230px', borderRadius: '50%', background: 'var(--paper)' });
+const s2blob = el(s2, 'div', 'abs dots', { width: '190px', height: '170px', borderRadius: '58% 42% 55% 45% / 50% 60% 40% 50%', background: 'var(--lilac)' });
+const planet = el(s2, 'div', 'abs', { width: '600px', height: '420px' });
+planet.innerHTML = `<svg width="600" height="420" viewBox="0 0 600 420">
+  <defs><pattern id="dt" width="15" height="15" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="2.2" fill="rgba(0,0,0,.2)"/></pattern>
+  <clipPath id="pc"><circle cx="300" cy="210" r="160"/></clipPath></defs>
+  <path d="M 30 250 A 280 72 -14 0 1 570 150" fill="none" stroke="#ff5a1f" stroke-width="6"/>
+  <circle cx="300" cy="210" r="160" fill="#8f6bff"/><circle cx="300" cy="210" r="160" fill="url(#dt)"/>
+  <circle cx="370" cy="240" r="150" fill="#c9b8ff" clip-path="url(#pc)"/><circle cx="370" cy="240" r="150" fill="url(#dt)" clip-path="url(#pc)"/>
+  <path d="M 30 250 A 280 72 -14 0 0 570 150" fill="none" stroke="#ff5a1f" stroke-width="6"/>
+</svg>`;
+const star = el(s2, 'div', 'abs', { width: '150px', height: '150px' });
+star.innerHTML = `<svg width="150" height="150" viewBox="-75 -75 150 150"><path d="M0,-70 C10,-20 20,-10 70,0 C20,10 10,20 0,70 C-10,20 -20,10 -70,0 C-20,-10 -10,-20 0,-70Z" fill="#d4ff3f" stroke="#d4ff3f" stroke-width="18" stroke-linejoin="round"/></svg>`;
+const s2a1 = line(s2, 'Spotify가', 'kr', 112);
+const s2a2 = line(s2, '다 기록해 뒀어요', 'kr', 112);
+const s2y = line(s2, '2026', 'en', 250);
+const s2w = line(s2, 'Wrapped', 'en', 140);
+const s2k = line(s2, '연말결산', 'kr', 190, 'var(--lime)');
+const wave = el(s2, 'div', 'abs', { width: '700px', height: '120px' });
+const bars = Array.from({ length: 36 }, (_, i) => el(wave, 'div', '', { position: 'absolute', left: i * 19.5 + 'px', width: '9px', borderRadius: '5px', background: 'var(--lilac)' }));
+
+function bridge(t) {
+  const lt = t - T.B;
+  put(s2logo, { x: 180, y: 175, o: prog(t, 5.2, 5.6) });
+  const out = E.inCubic(prog(t, 8.62, 8.93));
+  blocks.forEach((e, i) => {
+    const k = prog(t, 4.9 + i * 0.07, 4.9 + i * 0.07 + 0.6);
+    put(e, { x: e.p[0], y: e.p[1] - (1 - E.outBounce(k)) * 1500 + out * 1300 + wiggle(t, .4, 4, i) });
+  });
+  put(s2cream, { x: 10, y: 1500 + out * 1300, s: E.outBack(prog(t, 5.4, 5.9)) });
+  put(s2blob, { x: 905, y: 1430 + out * 1300, s: E.outBack(prog(t, 5.55, 6.05)), r: t * 20 });
+  const pk = E.outBack(prog(t, 5.3, 5.9));
+  put(planet, { x: 800, y: 300 + wiggle(t, .35, 10) - out * 600, s: pk * 0.92, r: wiggle(t, .2, 4) });
+  const sa = t * 0.9;
+  put(star, { x: 800 + Math.cos(sa) * 250, y: 300 + Math.sin(sa) * 70 - 40 - out * 600, s: pk * 0.75, r: t * 90 });
+  // 1단계: Spotify가 다 기록해 뒀어요
+  revealChars(s2a1, t, 5.35, 0.04); revealChars(s2a2, t, 5.6, 0.04);
+  hideChars(s2a1, t, 6.3); hideChars(s2a2, t, 6.35);
+  fit(s2a2, 920);
+  placeLine(s2a1, 80, 690); placeLine(s2a2, 80, 830);
+  // 2단계: 2026 Wrapped 연말결산
+  const y1 = prog(t, 6.55, 6.85);
+  fit(s2y, 920); fit(s2w, 920);
+  s2y.chars.forEach((c, i) => { const k = prog(t, 6.55 + i * 0.05, 6.85 + i * 0.05);
+    c.style.opacity = k > 0 ? 1 : 0; c.style.transform = `translateY(${(1 - E.outBack(k)) * 120}px)`; });
+  revealChars(s2w, t, 6.8, 0.035, 0.3, 90);
+  revealChars(s2k, t, 7.05, 0.06, 0.35, 110);
+  placeLine(s2y, 70, 560 - out * 700); placeLine(s2w, 76, 760 - out * 700); placeLine(s2k, 70, 940 - out * 700);
+  // 웨이브
+  const wk = prog(t, 7.3, 7.6);
+  bars.forEach((b, i) => {
+    const h = (18 + 70 * Math.abs(Math.sin(t * 7 + i * 0.7) * Math.sin(t * 3.1 + i * 0.31))) * wk;
+    b.style.height = h + 'px'; b.style.top = (60 - h / 2) + 'px';
+  });
+  put(wave, { x: 430, y: 1100 - out * 700, o: wk });
+}
+
+// ---------- 3. PROOF ----------
+const s3 = scene('proof');
+const disc = el(s3, 'img', 'abs', { width: '1024px', height: '1024px' });
+const progBars = [0, 1, 2].map(i => { const w = el(s3, 'div', 'abs', { width: '293px', height: '8px', borderRadius: '4px', background: 'rgba(244,241,234,0.2)', overflow: 'hidden' });
+  w.fill = el(w, 'div', '', { width: '0%', height: '100%', background: 'var(--paper)' }); return w; });
+const cards = [
+  ['01 / 03', '2026', '나의 최애 곡', T.C, T.C2],
+  ['02 / 03', '가장 많이 찾은', '아티스트', T.C2, T.C3],
+  ['03 / 03', '한눈에 보는', '내 음악 스타일', T.C3, T.D],
+].map(([n, a, b, t0, t1]) => ({ n: line(s3, n, 'en', 44, 'var(--lime)'), a: line(s3, a, 'kr', 128), b: line(s3, b, 'kr', 128), t0, t1 }));
+let discIdx = -1;
+
+async function proof(t) {
+  const idx = clamp(Math.round((t - 8.9) * 30), 1, 236);
+  if (idx !== discIdx) { discIdx = idx; disc.src = `${B}disc/${String(idx).padStart(4, '0')}.png`; await disc.decode(); }
+  const pop = E.outBack(prog(t, T.C, T.C + 0.45));
+  const out = E.inCubic(prog(t, 16.5, 16.73));
+  put(disc, { x: 540, y: 1150 + wiggle(t, .3, 8) + out * 200, s: lerp(0.55, 1, pop) * (1 - out * .15) });
+  progBars.forEach((w, i) => {
+    put(w, { x: 80 + 146.5 + i * 313, y: 250, o: prog(t, T.C, T.C + .3) * (1 - out) });
+    const c = cards[i]; w.fill.style.width = (prog(t, c.t0, c.t1) * 100) + '%';
+  });
+  cards.forEach((c, i) => {
+    const vis = t >= c.t0 - 0.01 && t < c.t1 + 0.3;
+    [c.n, c.a, c.b].forEach(d => d.style.display = vis ? '' : 'none');
+    if (!vis) return;
+    const s = c.t0 + (i === 0 ? 0.25 : 0.12);
+    revealChars(c.n, t, s, 0.02); revealChars(c.a, t, s + 0.06, 0.04); revealChars(c.b, t, s + 0.18, 0.04);
+    const h = i < 2 ? c.t1 - 0.22 : 16.45;
+    hideChars(c.n, t, h); hideChars(c.a, t, h + 0.02); hideChars(c.b, t, h + 0.05);
+    fit(c.a, 920); fit(c.b, 920);
+    placeLine(c.n, 80, 320); placeLine(c.a, 80, 440); placeLine(c.b, 80, 585);
+  });
+}
+
+// ---------- 4. ARCHIVE ----------
+const s4 = scene('archive');
+const bigYear = el(s4, 'div', 'abs en', { fontSize: '300px', color: '#1b1a20', lineHeight: 1 });
+const reelWrap = el(s4, 'div', 'abs', { width: '1080px', height: '1920px', left: 0, top: 0 });
+reelWrap.innerHTML = `<svg width="0" height="0" style="position:absolute"><filter id="vblur" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur id="vb" stdDeviation="0 0"/></filter></svg>`;
+const reel = el(reelWrap, 'div', 'abs', { width: '1080px', height: '1920px' });
+const years = [2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025];
+const covers = years.map(y => { const c = el(reel, 'div', 'cover'); el(c, 'img').src = `${B}cover_${y}.jpg`;
+  c.label = el(reel, 'div', 'abs en', { fontSize: '34px', color: 'var(--mute)' }, String(y)); return c; });
+const fadeTop = el(s4, 'div', 'abs', { width: '1080px', height: '700px', background: 'linear-gradient(var(--bg) 66%, rgba(18,17,20,0))' });
+const s4a = line(s4, '올해도 어김없이', 'kr', 104, null, 'center');
+const s4b = line(s4, '돌아온 이 순간', 'kr', 104, null, 'center');
+const vb = () => document.getElementById('vb');
+let lastP = 0;
+
+function archive(t) {
+  revealChars(s4a, t, 16.85, 0.04); revealChars(s4b, t, 17.05, 0.04);
+  placeLine(s4a, 540, 330); placeLine(s4b, 540, 460);
+  const pAt = tt => 9 * E.inOutQuint(prog(tt, 17.3, 19.55));
+  const p = pAt(t), v = Math.abs(pAt(t + 1 / 30) - p) * 30; // 커버/초
+  const enter = E.outCubic(prog(t, T.D, T.D + 0.45));
+  const CY = 1120, GAP = 720;
+  covers.forEach((c, i) => {
+    const d = i - p, ad = Math.abs(d);
+    const y = CY + d * GAP + (1 - enter) * 1400;
+    const s = 1 - 0.2 * Math.min(1, ad);
+    c.style.left = '230px'; c.style.top = (y - 310) + 'px';
+    c.style.transform = `scale(${s}) rotate(${(i % 2 ? 3 : -3) * Math.min(1, ad)}deg)`;
+    c.style.opacity = 1 - 0.55 * Math.min(1, ad);
+    put(c.label, { x: 540, y: y + 310 * s + 50, o: (1 - Math.min(1, ad * 1.5)) });
+  });
+  vb().setAttribute('stdDeviation', `0 ${Math.min(28, v * 7)}`);
+  reel.style.filter = v > 0.3 ? 'url(#vblur)' : 'none';
+  const cur = years[clamp(Math.round(p), 0, 9)];
+  bigYear.textContent = cur;
+  put(bigYear, { x: 540, y: CY, o: enter });
+  // 끝: 2025 커버가 앞으로 확대되며 라임으로 넘어감
+  const z = E.inCubic(prog(t, 19.7, T.E));
+  reel.style.transform = `translate(540px, ${CY}px) scale(${1 + z * 1.4}) translate(-540px, -${CY}px)`;
+}
+
+// ---------- 5. REVEAL ----------
+const s5 = scene('reveal');
+const s5a = line(s5, '2026년, 나만의', 'kr', 96, null, 'center');
+const s5b = line(s5, '플레이리스트를', 'kr', 96, null, 'center');
+const s5c = line(s5, '열어보세요', 'kr', 96, null, 'center');
+const g20 = el(s5, 'div', 'abs en', { fontSize: '430px', color: 'var(--lime)', lineHeight: 1, letterSpacing: '-0.04em' }, '20');
+const g26 = el(s5, 'div', 'abs en', { fontSize: '430px', color: 'var(--lime)', lineHeight: 1, letterSpacing: '-0.04em' }, '26');
+const flower = el(s5, 'div', 'abs', { width: '190px', height: '190px' });
+flower.innerHTML = `<svg viewBox="-100 -100 200 200" width="190" height="190">${Array.from({ length: 8 }, (_, i) => `<ellipse cx="0" cy="-52" rx="30" ry="48" fill="#c9b8ff" transform="rotate(${i * 45})"/>`).join('')}<circle r="40" fill="#8f6bff"/></svg>`;
+const sun = el(s5, 'div', 'abs', { width: '180px', height: '180px' });
+sun.innerHTML = `<svg viewBox="-100 -100 200 200" width="180" height="180">${Array.from({ length: 20 }, (_, i) => `<rect x="-9" y="-96" width="18" height="40" rx="6" fill="#ff5a1f" transform="rotate(${i * 18})"/>`).join('')}<circle r="66" fill="#ff5a1f"/></svg>`;
+const cream = el(s5, 'div', 'abs', { width: '140px', height: '140px', borderRadius: '34px', background: 'var(--paper)' });
+const blob = el(s5, 'div', 'abs dots', { width: '200px', height: '180px', borderRadius: '60% 40% 52% 48% / 45% 58% 42% 55%', background: 'var(--cobalt)' });
+const kv = el(s5, 'div', 'cover', { width: '520px', height: '520px', left: 0, top: 0, borderRadius: '22px' });
+el(kv, 'img').src = '../../assets/works/03/detail/media/kv_cover.jpg';
+const sparkle = el(s5, 'div', 'abs', { width: '110px', height: '110px' }); sparkle.innerHTML = star.innerHTML.replace(/150/g, '110').replace('#d4ff3f" stroke="#d4ff3f', '#f4f1ea" stroke="#f4f1ea');
+
+function reveal(t) {
+  const flood = 1 - E.outCubic(prog(t, T.E, T.E + 0.3));
+  revealChars(s5a, t, 20.15, 0.035); revealChars(s5b, t, 20.4, 0.035); revealChars(s5c, t, 20.62, 0.035);
+  placeLine(s5a, 540, 250); placeLine(s5b, 540, 362); placeLine(s5c, 540, 474);
+  const out = E.inCubic(prog(t, 22.78, T.F));
+  const k20 = E.outExpo(prog(t, T.E, T.E + 0.5)), k26 = E.outExpo(prog(t, T.E + 0.08, T.E + 0.58));
+  fit(g20, 1000); fit(g26, 1000);
+  put(g20, { x: 540 - (1 - k20) * 1200, y: 760 + wiggle(t, .3, 6), s: 1 + out * .3, o: 1 - out });
+  put(g26, { x: 540 + (1 - k26) * 1200, y: 1470 + wiggle(t, .3, 6, 2), s: 1 + out * .3, o: 1 - out });
+  const kk = E.outBack(prog(t, 20.25, 20.75));
+  put(kv, { x: 540, y: 1115 + wiggle(t, .4, 12), s: kk * (1 + out * .4), r: lerp(-25, -6, kk) + wiggle(t, .3, 2), o: 1 - out });
+  const pop = (a) => E.outBack(prog(t, a, a + 0.45)) * (1 - out);
+  put(flower, { x: 150, y: 600, s: pop(20.5), r: t * 30 });
+  put(sun, { x: 930, y: 1700, s: pop(20.6), r: -t * 25 });
+  put(cream, { x: 150, y: 1250, s: pop(20.7), r: 18 + wiggle(t, .4, 8) });
+  put(blob, { x: 950, y: 930, s: pop(20.8), r: wiggle(t, .3, 10) });
+  put(sparkle, { x: 860, y: 1290, s: pop(20.9), r: t * 60 });
+  stage.style.background = '';
+  s5.style.background = flood > 0.001 ? `rgba(212,255,63,${flood})` : 'transparent';
+  [s5a, s5b, s5c].forEach(d => d.style.opacity = 1 - out);
+}
+
+// ---------- 6. CTA ----------
+const s6 = scene('cta');
+const s6q1 = el(s6, 'div', 'abs dots', { width: '520px', height: '520px', borderRadius: '50%', background: 'var(--violet)' });
+const s6bar = rect(s6, 240, 64, 'var(--orange)', 6);
+const s6pill = rect(s6, 62, 330, 'var(--cobalt)', 31, false);
+const s6L = el(s6, 'div', 'abs', { width: '200px', height: '200px', borderLeft: '46px solid var(--orange)', borderBottom: '46px solid var(--orange)' });
+const s6q2 = el(s6, 'div', 'abs dots', { width: '600px', height: '600px', borderRadius: '50%', background: 'var(--violet)' });
+const back2 = rect(s6, 600, 600, 'var(--orange)', 40);
+const back1 = rect(s6, 600, 600, 'var(--lilac)', 40);
+const card = el(s6, 'div', 'abs', { width: '600px', height: '600px', borderRadius: '40px', background: 'linear-gradient(150deg, #26242c, #17161b)', boxShadow: '0 40px 80px rgba(0,0,0,.5)' });
+const dashed = el(card, 'div', '', { position: 'absolute', inset: 0, borderRadius: '40px', border: '6px dashed #5f5c68', background: 'var(--bg)' });
+const cardFill = el(card, 'div', '', { position: 'absolute', inset: 0 });
+el(cardFill, 'div', 'en', { position: 'absolute', left: '50px', top: '52px', fontSize: '30px', color: 'var(--mute)' }, '&#128274;&nbsp; UNRELEASED');
+el(cardFill, 'div', 'en', { position: 'absolute', right: '52px', top: '36px', fontSize: '76px', color: 'var(--lime)' }, '?');
+[[380, 360], [450, 300], [520, 330]].forEach(([y, w]) => el(cardFill, 'div', '', { position: 'absolute', left: '50px', top: y + 'px', width: w + 'px', height: '26px', borderRadius: '13px', background: '#2e2c34' }));
+const outline = el(card, 'div', 'en', { position: 'absolute', left: '50%', top: '235px', transform: 'translate(-50%,-50%)', fontSize: '172px', color: 'transparent', WebkitTextStroke: '5px var(--lime)' }, '2027');
+const plusBtn = el(card, 'div', '', { position: 'absolute', left: '50%', top: '430px', width: '90px', height: '90px', marginLeft: '-45px', borderRadius: '50%', background: 'var(--paper)', color: '#121114', font: "900 70px/88px Pretendard", textAlign: 'center' }, '+');
+const s6n = line(s6, '— NEXT WRAPPED', 'en', 34, 'var(--lime)');
+const s6a = line(s6, '내년에도', 'kr', 160);
+const s6b = line(s6, '함께해요!', 'kr', 160);
+const btn = el(s6, 'div', 'abs', { height: '108px', padding: '0 52px 0 44px', borderRadius: '54px', background: 'var(--green)', color: '#0b0b0c', font: "900 46px/108px Pretendard", whiteSpace: 'nowrap', letterSpacing: '-0.01em' }, '&#9654;&nbsp; Wrapped 재생하기');
+
+function cta(t) {
+  const out = E.inCubic(prog(t, 27.95, T.G));
+  const d = (a, dur = .55) => E.outBack(prog(t, a, a + dur));
+  const ck = E.outBack(prog(t, T.F + 0.05, T.F + 0.55));
+  const fill = E.outCubic(prog(t, 24.0, 24.35));
+  const fan = E.outBack(prog(t, 24.1, 24.7));
+  const cy = 1210 + wiggle(t, .3, 10);
+  put(card, { x: 540, y: cy, s: ck * (1 - out * .2), r: -5 + wiggle(t, .25, 1.5), o: 1 - out });
+  dashed.style.opacity = 1 - fill; cardFill.style.opacity = fill;
+  outline.style.opacity = lerp(0.35, 1, fill);
+  outline.style.webkitTextStroke = `5px ${fill > .5 ? '#d4ff3f' : '#5f5c68'}`;
+  plusBtn.style.opacity = 1 - fill; plusBtn.style.transform = `scale(${1 - fill + wiggle(t, 1.2, .06) * (1 - fill)})`;
+  put(back1, { x: 540 + fan * 28, y: cy + fan * 26, s: ck * (1 - out * .2), r: -5 + fan * 6, o: (1 - out) * (fan > 0 ? 1 : 0) });
+  put(back2, { x: 540 + fan * 52, y: cy + fan * 52, s: ck * (1 - out * .2), r: -5 + fan * 12, o: (1 - out) * (fan > 0 ? 1 : 0) });
+  put(s6q1, { x: -40 - (1 - d(23.1)) * 300, y: 1020, o: 1 - out });
+  put(s6bar, { x: 860 + (1 - d(23.2)) * 500, y: 205, o: 1 - out });
+  put(s6pill, { x: 1000, y: 900 - (1 - d(23.3)) * 900, r: 16, o: 1 - out });
+  put(s6L, { x: 150 - (1 - d(23.4)) * 300, y: 1700, o: 1 - out });
+  put(s6q2, { x: 1080 + (1 - d(23.5)) * 400, y: 1920, o: 1 - out });
+  revealChars(s6n, t, 24.35, 0.02); revealChars(s6a, t, 24.45, 0.05, 0.35, 110); revealChars(s6b, t, 24.7, 0.05, 0.35, 110);
+  placeLine(s6n, 80, 300); placeLine(s6a, 74, 430); placeLine(s6b, 74, 600);
+  [s6n, s6a, s6b].forEach(x => x.style.opacity = 1 - out);
+  const bk = E.outBack(prog(t, 25.35, 25.8));
+  const press = t > 26.6 && t < 26.9 ? 1 - 0.07 * Math.sin(prog(t, 26.6, 26.9) * Math.PI) : 1;
+  const bw = btn.offsetWidth;
+  put(btn, { x: 80 + bw / 2, y: 790, s: bk * press, o: (bk > 0 ? 1 : 0) * (1 - out) });
+}
+
+// ---------- 7. END ----------
+const s7 = scene('end');
+const ring = el(s7, 'div', 'abs', { width: '300px', height: '300px', borderRadius: '50%', border: '10px solid var(--green)' });
+const endLogo = img(s7, 'logo_end.png', 860);
+function end(t) {
+  const k = E.outExpo(prog(t, T.G, T.G + 0.45));
+  put(endLogo, { x: 540, y: 900, s: lerp(2.8, 1, k), blur: (1 - k) * 18, o: clamp(k * 3) });
+  const r = prog(t, 28.5, 29.4);
+  put(ring, { x: 540 - 860 / 2 + 152, y: 900, s: lerp(0.9, 2.2, E.outCubic(r)), o: r > 0 ? (1 - r) * 0.5 : 0 });
+}
+
+// ---------- 전환 ----------
+const wipes = [
+  { c: 'var(--lime)', t0: 4.5, tm: T.B, t1: 5.15 },
+  { c: 'var(--purple)', t0: 16.45, tm: T.D, t1: 17.05 },
+  { c: 'var(--lime)', t0: 19.72, tm: T.E, t1: T.E + 0.02 },
+  { c: 'var(--cobalt)', t0: 22.72, tm: T.F, t1: 23.25 },
+].map(w => ({ ...w, e: el(stage, 'div', 'wipe', { background: w.c }) }));
+function doWipes(t) {
+  wipes.forEach(w => {
+    if (t < w.t0 || t > w.t1) { w.e.style.display = 'none'; return; }
+    w.e.style.display = 'block';
+    // 아래에서 올라와 화면을 덮고(tm), 위로 빠져나가며 다음 장면을 드러냄
+    const y = t < w.tm ? lerp(1950, -190, E.inCubic(prog(t, w.t0, w.tm))) : lerp(-190, -2500, E.outCubic(prog(t, w.tm, w.t1)));
+    w.e.style.transform = `translateY(${y}px) skewY(${t < w.tm ? -4 : 4}deg)`;
+  });
+}
+
+const order = [['hook', 0, T.B, hook], ['bridge', T.B, T.C, bridge], ['proof', T.C, T.D, proof],
+  ['archive', T.D, T.E, archive], ['reveal', T.E, T.F, reveal], ['cta', T.F, T.G, cta], ['end', T.G, 99, end]];
+window.render = async (t) => {
+  for (const [n, a, b, fn] of order) {
+    const on = t >= a && t < b;
+    scenes[n].style.display = on ? 'block' : 'none';
+    if (on) await fn(t);
+  }
+  doWipes(t);
+  await Promise.all([...document.images].filter(i => !i.complete).map(i => i.decode().catch(() => {})));
+};
+window.ready = (async () => { await Promise.all(['900 100px "Archivo Expanded"', '900 100px Pretendard', '700 100px Pretendard', '400 100px Pretendard'].map(f => document.fonts.load(f, '가A'))); await document.fonts.ready; await Promise.all([...document.images].map(i => i.decode().catch(() => {}))); })();
+</script>
+</body>
+</html>
