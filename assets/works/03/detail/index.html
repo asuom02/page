@@ -97,11 +97,11 @@
   .pt { background: var(--bg2); border-radius: 14px; overflow: hidden; border-top: 4px solid var(--lime); display: flex; flex-direction: column; }
   .pt .ph { position: relative; overflow: hidden; display: grid; place-items: center; padding: clamp(14px, 2vh, 22px) 0; background: #0b0a0d; }
   .pt .ph::before { content: ''; position: absolute; inset: -30px; background: var(--img) center / cover; filter: blur(28px) brightness(.45) saturate(1.3); }
-  .pt img { position: relative; display: block; height: clamp(220px, 34vh, 400px); width: auto; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,.5); }
+  .pt img { position: relative; display: block; height: clamp(200px, 30vh, 360px); width: auto; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,.5); }
   .pb { padding: clamp(16px, 2.2vh, 26px) clamp(18px, 1.6vw, 28px) clamp(18px, 2.6vh, 28px); display: flex; flex-direction: column; gap: 8px; }
   .pt .pn { font-family: var(--num); font-size: 13px; color: var(--lime); letter-spacing: .06em; }
-  .pt h3 { margin: 0; font-size: clamp(19px, 1.5vw, 25px); font-weight: 900; line-height: 1.35; letter-spacing: -.02em; }
-  .pt p { margin: 0; font-weight: 700; font-size: clamp(15px, 1.05vw, 17px); line-height: 1.65; color: #d6d3dc; }
+  .pt h3 { margin: 0; font-size: clamp(20px, 1.6vw, 26px); font-weight: 900; line-height: 1.3; letter-spacing: -.02em; white-space: nowrap; }
+  .pt p { margin: 4px 0 0; font-weight: 700; font-size: clamp(15px, 1.1vw, 18px); line-height: 1.7; color: #d6d3dc; }
   .tools { display: flex; align-items: center; gap: 14px 34px; flex-wrap: wrap; margin-top: clamp(16px, 2.6vh, 28px); padding-top: 14px; border-top: 1px solid var(--line); }
   .tools .lb { font-family: var(--num); font-size: 13px; letter-spacing: .12em; color: var(--mute); }
   .tools span:not(.lb) { display: inline-flex; align-items: center; gap: 10px; font-weight: 900; font-size: 16px; }
@@ -201,9 +201,9 @@
     <p class="lead">1년 동안 가장 많이 들은 노래·아티스트·장르를 세로 카드로 돌려주는 스포티파이의 연말결산.<br>그 2026년 공개를, 결산 카드와 같은 세로 화면으로 알리는 30초 숏폼 광고입니다.</p>
     <div class="arc-h"><span>3 POINTS</span></div>
     <div class="pts">
-    <article class="pt"><div class="ph" style="--img:url(media/pt1v.jpg)"><img src="media/pt1v.jpg" width="540" height="960" alt="위에 2026 Wrapped 연말결산 타이포, 아래에 컬러 블록이 화면 끝까지 채워진 세로 장면" loading="lazy"></div><div class="pb"><span class="pn">01</span><h3>세로 피드에 맞춘 화면 설계</h3><p>휴대폰을 세로로 든 채 넘겨 보는 숏츠·릴스 피드를 기준으로 장면을 짰습니다. 한 화면에 메시지 하나, 화면 폭을 채우는 큰 타이포, 하단 자막·우측 버튼 영역을 피한 배치로 스크롤 중에도 한눈에 읽히게 했습니다.</p></div></article>
-    <article class="pt"><div class="ph" style="--img:url(media/pt2v.jpg)"><img src="media/pt2v.jpg" width="540" height="960" alt="역대 연말결산 커버가 세로로 넘어가 2025 커버에 멈춘 장면" loading="lazy"></div><div class="pb"><span class="pn">02</span><h3>공개 전 기대감을 높이는 티저 호흡</h3><p>개인별 결과를 나열하는 대신 “올해의 기록이 곧 공개된다”는 설렘을 전하려고, 역대 커버가 세로로 빠르게 넘어가는 전환과 비트에 맞춘 타이포 리듬에 집중했습니다.</p></div></article>
-    <article class="pt"><div class="ph" style="--img:url(media/pt3v.jpg)"><img src="media/pt3v.jpg" width="540" height="960" alt="위아래로 쌓은 20·26 사이에 2026 커버가 끼어 있는 세로 장면" loading="lazy"></div><div class="pb"><span class="pn">03</span><h3>코드로 렌더링한 세로 모션</h3><p>타이포와 도형은 벡터로 그리고, 장면 타임라인을 코드로 짜서 프레임 단위로 렌더링했습니다. 전환은 음악의 비트에 맞추고, 결산 카드는 실제 휴대폰 화면처럼 보이도록 합성했습니다.</p></div></article>
+    <article class="pt"><div class="ph" style="--img:url(media/pt1v.jpg)"><img src="media/pt1v.jpg" width="540" height="960" alt="위에 2026 Wrapped 연말결산 타이포, 아래에 컬러 블록이 화면 끝까지 채워진 세로 장면" loading="lazy"></div><div class="pb"><span class="pn">01</span><h3>세로 피드에 맞춘 화면</h3><p>한 화면에 메시지 하나.<br>자막·버튼 영역을 피한 큰 타이포.</p></div></article>
+    <article class="pt"><div class="ph" style="--img:url(media/pt2v.jpg)"><img src="media/pt2v.jpg" width="540" height="960" alt="역대 연말결산 커버가 세로로 넘어가 2025 커버에 멈춘 장면" loading="lazy"></div><div class="pb"><span class="pn">02</span><h3>공개 전 티저 호흡</h3><p>결과보다 설렘을 먼저.<br>역대 커버를 비트에 맞춰 넘깁니다.</p></div></article>
+    <article class="pt"><div class="ph" style="--img:url(media/pt3v.jpg)"><img src="media/pt3v.jpg" width="540" height="960" alt="위아래로 쌓은 20·26 사이에 2026 커버가 끼어 있는 세로 장면" loading="lazy"></div><div class="pb"><span class="pn">03</span><h3>코드로 그린 세로 모션</h3><p>벡터 타이포와 도형을<br>코드 타임라인으로 렌더링했습니다.</p></div></article>
     </div>
     <div class="tools"><span class="lb">TOOLS</span>
     <span><img src="../../../icons/photoshop.svg" alt="" width="28" height="28">Adobe Photoshop</span>
