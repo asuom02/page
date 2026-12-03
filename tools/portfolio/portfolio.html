@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>윤동현 포트폴리오</title>
+<style>
+  @font-face { font-family: P; src: url(../../assets/works/03/detail/fonts/Pretendard-Regular.woff2); font-weight: 400; }
+  @font-face { font-family: P; src: url(../../assets/works/03/detail/fonts/Pretendard-Bold.woff2); font-weight: 700; }
+  @font-face { font-family: P; src: url(../../assets/works/03/detail/fonts/Pretendard-Black.woff2); font-weight: 900; }
+  @font-face { font-family: A; src: url(../../assets/works/03/detail/fonts/ArchivoExpanded-Black.ttf); }
+  @page { size: 1920px 1080px; margin: 0; }
+  :root { --bg: #0c0d10; --bg2: #15171c; --text: #f0f2f5; --mute: #8c96a3; --line: rgba(240,242,245,.12); }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--text); font-family: P, sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  a { color: inherit; text-decoration: none; }
+  .page { position: relative; width: 1920px; height: 1080px; overflow: hidden; page-break-after: always; break-after: page; padding: 0 96px; }
+  .page:last-child { page-break-after: auto; break-after: auto; }
+  .lb { font-family: A; font-size: 15px; letter-spacing: .14em; color: var(--mute); text-transform: uppercase; }
+  .hd { position: absolute; left: 96px; right: 96px; top: 48px; display: flex; justify-content: space-between; align-items: center; }
+  .hd .lb:first-child { color: var(--text); }
+  .ft { position: absolute; left: 96px; right: 96px; bottom: 40px; display: flex; justify-content: space-between; font-size: 15px; color: var(--mute); border-top: 1px solid var(--line); padding-top: 14px; }
+  h1, h2, h3, p { margin: 0; }
+  .muted { color: var(--mute); }
+
+  /* 표지 */
+  .cover { padding: 0; }
+  .cover .bgm { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(3, 1fr); gap: 6px; opacity: .55; }
+  .cover .bgm img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .cover::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(12,13,16,.97) 0%, rgba(12,13,16,.9) 45%, rgba(12,13,16,.35) 100%); }
+  .cover .in { position: absolute; z-index: 1; left: 120px; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; }
+  .cover .big { font-family: A; font-size: 150px; line-height: .95; letter-spacing: -.01em; margin: 26px 0 40px; }
+  .cover .name { font-size: 64px; font-weight: 900; letter-spacing: -.02em; }
+  .cover .role { font-size: 30px; font-weight: 700; color: #c8ced8; margin-top: 12px; }
+  .cover .links { display: flex; align-items: center; gap: 28px; margin-top: 64px; font-size: 22px; font-weight: 700; }
+  .qr { background: #fff; border-radius: 10px; padding: 6px; display: block; }
+  .qr img { display: block; width: 100%; height: 100%; }
+
+  /* 소개 */
+  .about { display: grid; grid-template-columns: 820px 1fr; gap: 96px; padding-top: 150px; }
+  .about .nm { font-size: 72px; font-weight: 900; letter-spacing: -.02em; }
+  .about .ti { font-family: A; font-size: 22px; letter-spacing: .04em; margin: 14px 0 40px; color: #c8ced8; }
+  .about .intro { font-size: 25px; font-weight: 700; line-height: 1.7; color: #d4d9e1; }
+  .kv { margin-top: 48px; display: grid; grid-template-columns: 150px 1fr; row-gap: 22px; font-size: 23px; }
+  .kv dt { color: var(--mute); font-weight: 700; } .kv dd { margin: 0; font-weight: 700; }
+  .blk + .blk { margin-top: 46px; }
+  .blk .lb { display: block; margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  .tools { display: grid; grid-template-columns: 170px 1fr; row-gap: 16px; align-items: center; }
+  .tools .g { font-size: 19px; font-weight: 700; color: var(--mute); }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+  .chip { display: inline-flex; align-items: center; gap: 9px; padding: 9px 15px; border-radius: 999px; background: var(--bg2); border: 1px solid var(--line); font-size: 19px; font-weight: 700; white-space: nowrap; }
+  .chip img { width: 22px; height: 22px; object-fit: contain; }
+  .list { display: grid; grid-template-columns: 120px 1fr auto; row-gap: 14px; font-size: 21px; }
+  .list .y { font-family: A; font-size: 16px; color: var(--mute); padding-top: 4px; }
+  .list b { font-weight: 700; } .list span { color: var(--mute); font-size: 18px; padding-top: 2px; }
+
+  /* 목차 */
+  .toc-h { padding-top: 150px; display: flex; align-items: end; justify-content: space-between; }
+  .toc-h h2 { font-size: 64px; font-weight: 900; }
+  .toc { margin-top: 48px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; }
+  .toc a { display: block; background: var(--bg2); border-radius: 14px; overflow: hidden; border: 1px solid var(--line); }
+  .toc .th { aspect-ratio: 16 / 10; background: #000; }
+  .toc .th img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .toc .tb { padding: 20px 22px 24px; }
+  .toc .n { font-family: A; font-size: 15px; color: var(--mute); }
+  .toc h3 { font-size: 24px; font-weight: 900; line-height: 1.3; margin: 10px 0 12px; min-height: 62px; letter-spacing: -.02em; }
+  .toc .m { font-size: 17px; font-weight: 700; color: #c8ced8; }
+  .toc .t { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .toc .t i { font-style: normal; font-size: 14px; font-weight: 700; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--mute); }
+  .toc .t i.ai { color: var(--bg); background: var(--text); border-color: var(--text); }
+
+  /* 작품 대표 페이지 */
+  .hero { position: absolute; left: 96px; top: 120px; width: 1180px; }
+  .vid { position: relative; display: block; border-radius: 14px; overflow: hidden; background: #000; }
+  .vid img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .vid .play { position: absolute; left: 50%; top: 50%; width: 120px; height: 120px; margin: -60px 0 0 -60px; border-radius: 50%; background: rgba(12,13,16,.55); border: 2px solid rgba(255,255,255,.85); backdrop-filter: blur(6px); }
+  .vid .play::after { content: ''; position: absolute; left: 47px; top: 36px; border-left: 40px solid #fff; border-top: 24px solid transparent; border-bottom: 24px solid transparent; }
+  .vid .tag { position: absolute; left: 20px; bottom: 18px; padding: 8px 14px; border-radius: 8px; background: rgba(12,13,16,.75); font-size: 18px; font-weight: 700; }
+  .vid.sm .play { width: 76px; height: 76px; margin: -38px 0 0 -38px; } .vid.sm .play::after { left: 30px; top: 22px; border-left-width: 26px; border-top-width: 16px; border-bottom-width: 16px; }
+  .cap { margin-top: 16px; font-size: 19px; color: var(--mute); font-weight: 700; }
+  .info { position: absolute; left: 1324px; right: 96px; top: 120px; bottom: 96px; display: flex; flex-direction: column; }
+  .info .no { font-family: A; font-size: 20px; letter-spacing: .1em; color: var(--mute); }
+  .info h2 { font-size: 46px; font-weight: 900; line-height: 1.22; letter-spacing: -.03em; margin: 18px 0 14px; }
+  .info .sub { font-size: 20px; font-weight: 700; color: var(--mute); }
+  .info .one { margin-top: 30px; font-size: 23px; font-weight: 700; line-height: 1.6; color: #d4d9e1; }
+  .meta { margin-top: 30px; display: grid; grid-template-columns: 96px 1fr; row-gap: 14px; font-size: 19px; padding-top: 24px; border-top: 1px solid var(--line); }
+  .meta dt { color: var(--mute); font-weight: 700; } .meta dd { margin: 0; font-weight: 700; line-height: 1.5; }
+  .meta .chips { gap: 7px; } .meta .chip { font-size: 16px; padding: 6px 12px; }
+  .watch { margin-top: auto; display: flex; gap: 20px; align-items: center; padding: 18px; border-radius: 14px; background: var(--bg2); border: 1px solid var(--line); }
+  .watch .qr { width: 118px; height: 118px; flex: none; }
+  .watch b { display: block; font-size: 22px; font-weight: 900; } .watch small { display: block; margin-top: 8px; font-size: 15px; color: var(--mute); line-height: 1.5; word-break: break-all; }
+  .watch + .watch { margin-top: 12px; }
+
+  /* 제작 과정 페이지 */
+  .ph { position: absolute; left: 96px; right: 96px; top: 116px; display: flex; align-items: baseline; gap: 24px; }
+  .ph h2 { font-size: 46px; font-weight: 900; letter-spacing: -.03em; }
+  .steps { position: absolute; left: 96px; right: 96px; top: 216px; display: grid; gap: 24px; }
+  .step img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; border-radius: 12px; background: #000; }
+  .step .sn { font-family: A; font-size: 16px; color: var(--mute); margin-top: 22px; }
+  .step h3 { font-size: 29px; font-weight: 900; letter-spacing: -.02em; margin: 8px 0 8px; }
+  .step p { font-size: 20px; font-weight: 700; line-height: 1.6; color: #c3c9d3; }
+  .sb { position: absolute; left: 96px; right: 96px; bottom: 96px; }
+  .sb .lb { display: block; margin-bottom: 14px; }
+  .sb .row { display: grid; gap: 10px; }
+  .sb figure { margin: 0; }
+  .sb img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; border-radius: 8px; }
+  .sb figcaption { margin-top: 10px; font-size: 17px; font-weight: 700; color: var(--mute); }
+  .sb figcaption b { color: var(--text); font-family: A; font-size: 12px; margin-right: 6px; }
+
+  /* 마지막 */
+  .end { display: flex; flex-direction: column; justify-content: center; padding-left: 120px; }
+  .end .big { font-family: A; font-size: 140px; line-height: 1; }
+  .end .r { margin-top: 56px; display: flex; gap: 80px; align-items: center; font-size: 28px; font-weight: 700; }
+  .end .r .lb { display: block; margin-bottom: 10px; }
+</style>
+</head>
+<body>
+
+<!-- 1. 표지 -->
+<section class="page cover">
+  <div class="bgm">
+    <img src="../../assets/works/01/detail/frames/c04.jpg"><img src="../../assets/works/04/detail/frames/e1_4.jpg"><img src="../../assets/exhibition/site-night.jpg"><img src="../../assets/works/02/detail/media/camp.jpg">
+    <img src="../../assets/works/04/detail/frames/e2_5.jpg"><img src="../../assets/works/01/detail/frames/c16.jpg"><img src="../../assets/works/02/detail/frames/c10.jpg"><img src="../../assets/works/04/detail/frames/campaign-apple.webp">
+    <img src="../../assets/works/01/detail/frames/c12.jpg"><img src="../../assets/exhibition/assets/concept_title.jpg"><img src="../../assets/works/04/detail/frames/e1_5.jpg"><img src="../../assets/works/02/detail/frames/c05.jpg">
+  </div>
+  <div class="in">
+    <div class="lb" style="color:var(--text)">Video Portfolio · 2026</div>
+    <div class="big">PORT<br>FOLIO</div>
+    <div class="name">윤동현</div>
+    <div class="role">AI 영상 제작 · 편집 · 기획</div>
+    <div class="links">
+      <a class="qr" href="https://asuom02.github.io/page/" style="width:120px;height:120px"><img src="qr/site.png"></a>
+      <div>
+        <a href="https://asuom02.github.io/page/">asuom02.github.io/page ↗</a>
+        <div class="muted" style="margin-top:10px;font-size:20px">dhauvinfy@naver.com</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. 소개 -->
+<section class="page">
+  <div class="hd"><span class="lb">Yoon Donghyun</span><span class="lb">Profile</span></div>
+  <div class="about">
+    <div>
+      <div class="nm">윤동현</div>
+      <div class="ti">TECHNICAL VIDEO PRODUCER &amp; AI SPECIALIST</div>
+      <p class="intro">방송부와 문화콘텐츠학 전공에서 촬영·편집과 기획을 익혔고,<br>지금은 생성형 AI를 실제 제작 파이프라인에 넣어 씁니다.<br>아이디어를 구현 가능한 방식으로 쪼개, 완성된 한 편으로 만듭니다.</p>
+      <dl class="kv">
+        <dt>학력</dt><dd>한신대학교 디지털영상문화콘텐츠학 <span class="muted">(2027.02 졸업예정)</span></dd>
+        <dt>전문 분야</dt><dd>AI 영상 제작 · 편집·후반 작업 · 콘텐츠 기획</dd>
+        <dt>연락처</dt><dd>dhauvinfy@naver.com</dd>
+      </dl>
+    </div>
+    <div>
+      <div class="blk"><span class="lb">Tools</span>
+        <div class="tools">
+          <span class="g">AI 생성</span><div class="chips">
+            <span class="chip"><img src="../../assets/icons/higgsfield.png">Higgsfield</span><span class="chip"><img src="../../assets/icons/midjourney.png">Midjourney</span><span class="chip"><img src="../../assets/icons/google-flow.png">Google Flow</span><span class="chip">Genjutsu</span><span class="chip">Nano Banana Pro</span><span class="chip"><img src="../../assets/icons/comfyui.png">ComfyUI</span><span class="chip"><img src="../../assets/icons/sunra.png">Sunra AI</span><span class="chip"><img src="../../assets/icons/suno.png">Suno</span><span class="chip">Topaz</span></div>
+          <span class="g">편집·후반</span><div class="chips"><span class="chip"><img src="../../assets/icons/premiere-pro.svg">Premiere Pro</span><span class="chip"><img src="../../assets/icons/after-effects.svg">After Effects</span><span class="chip"><img src="../../assets/icons/photoshop.svg">Photoshop</span><span class="chip">Blender</span></div>
+          <span class="g">기획·자동화</span><div class="chips"><span class="chip"><img src="../../assets/icons/gemini.png">Gemini</span><span class="chip"><img src="../../assets/icons/chatgpt.png">ChatGPT</span><span class="chip"><img src="../../assets/icons/claude-code.svg">Claude Code</span><span class="chip"><img src="../../assets/icons/codex.png">Codex</span></div>
+        </div>
+      </div>
+      <div class="blk"><span class="lb">Awards &amp; License</span>
+        <div class="list">
+          <span class="y">2026.11</span><b>EMLAB 〈프롬프트 투 모션〉 불광천 미디어브릿지 상영</b><span>전시</span>
+          <span class="y">2026.10</span><b>그래픽기술자격(GTQ) 1급</b><span>한국생산성본부</span>
+          <span class="y">2026.01</span><b>콘텐츠 캐릭터 분석 경진대회 은상</b><span>한신대학교</span>
+          <span class="y">2025.12</span><b>문화콘텐츠 기업 분석 공모전 장려상</b><span>한신대학교</span>
+          <span class="y">2024.06</span><b>신문방송학 전공 경진대회 최우수상</b><span>원광대학교</span>
+          <span class="y">2017.05</span><b>FUNFUN UCC 영상 공모전 장려상</b><span>㈜포유디지탈</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="ft"><span>윤동현 포트폴리오</span><span>02</span></div>
+</section>
+
+<!-- 3. 목차 -->
+<section class="page">
+  <div class="hd"><span class="lb">Yoon Donghyun</span><span class="lb">Contents</span></div>
+  <div class="toc-h"><h2>Works</h2><span class="muted" style="font-size:21px;font-weight:700">이미지를 누르거나 QR을 찍으면 영상이 재생됩니다</span></div>
+  <div class="toc">
+    <a href="#w1"><div class="th"><img src="../../assets/works/01/detail/frames/c04.jpg"></div><div class="tb"><span class="n">01</span><h3>카카오페이손해보험<br>휴대폰보험</h3><div class="m">컨셉 광고 · 50초</div><div class="t"><i class="ai">AI 영상</i><i>3D 설계</i><i>모션그래픽</i></div></div></a>
+    <a href="#w2"><div class="th"><img src="../../assets/works/04/detail/frames/e1_4.jpg"></div><div class="tb"><span class="n">02</span><h3>간접흡연 금연<br>공익광고 시리즈</h3><div class="m">공익광고 · 33초 · 34초</div><div class="t"><i class="ai">AI 영상</i><i>프롬프트</i><i>3인 팀</i></div></div></a>
+    <a href="#w3"><div class="th"><img src="../../assets/exhibition/assets/exhibit_02.jpg"></div><div class="tb"><span class="n">03</span><h3>은평의 물길<br>미디어아트</h3><div class="m">전시 상영작 · 2분 15초</div><div class="t"><i class="ai">AI 이미지</i><i>15:1 LED</i></div></div></a>
+    <a href="#w4"><div class="th"><img src="../../assets/works/02/detail/media/poster.jpg"></div><div class="tb"><span class="n">04</span><h3>기아 PV5 패신저<br>광고</h3><div class="m">3D 애니메이션 · 43초</div><div class="t"><i class="ai">AI I2V</i><i>스토리보드</i></div></div></a>
+    <a href="#w5"><div class="th"><img src="../../assets/works/03/thumbnail.jpg"></div><div class="tb"><span class="n">05</span><h3>Spotify Wrapped<br>2026</h3><div class="m">9:16 숏폼 · 30초</div><div class="t"><i>모션그래픽</i><i>숏폼</i></div></div></a>
+  </div>
+  <div class="ft"><span>윤동현 포트폴리오</span><span>03</span></div>
+</section>
+
+<!-- WORK 01 카카오페이 -->
+<section class="page" id="w1">
+  <div class="hd"><span class="lb">Work 01</span><span class="lb">KakaoPay Insurance · Concept Ad</span></div>
+  <div class="hero">
+    <a class="vid" style="aspect-ratio:16/9" href="https://asuom02.github.io/page/assets/works/01/video.mp4"><img src="../../assets/works/01/detail/frames/c04.jpg"><span class="play"></span><span class="tag">▶ 영상 보기 · 50초</span></a>
+    <div class="sb" style="position:static;margin-top:20px"><div class="row" style="grid-template-columns:repeat(4,1fr)">
+      <img src="../../assets/works/01/detail/frames/c07.jpg"><img src="../../assets/works/01/detail/frames/c08.jpg"><img src="../../assets/works/01/detail/frames/c12.jpg"><img src="../../assets/works/01/detail/frames/c16.jpg">
+    </div></div>
+  </div>
+  <div class="info">
+    <span class="no">WORK 01</span>
+    <h2>부담은 덜고,<br>보장은 길게</h2>
+    <p class="sub">카카오페이손해보험 휴대폰보험 컨셉 광고</p>
+    <p class="one">사고 직전, 시간이 멈춥니다.<br>그 사이 보험에 가입하고 시간을 되감으면<br>같은 순간이 아무 일 없이 지나갑니다.</p>
+    <dl class="meta">
+      <dt>러닝타임</dt><dd>50초 · 16:9</dd>
+      <dt>참여</dt><dd>개인 작업 · 기여도 100%</dd>
+      <dt>담당</dt><dd>기획 · 3D 카메라 설계 · AI 영상 생성 · 모션그래픽 · 합성 · 편집</dd>
+      <dt>툴</dt><dd class="chips"><span class="chip">Genjutsu</span><span class="chip">Google Flow</span><span class="chip">Blender</span><span class="chip">After Effects</span><span class="chip">Claude</span></dd>
+    </dl>
+    <a class="watch" href="https://asuom02.github.io/page/assets/works/01/video.mp4"><span class="qr"><img src="qr/k.png"></span><span><b>▶ 영상 보기</b><small>QR을 찍거나 누르면 재생됩니다</small></span></a>
+  </div>
+  <div class="ft"><span>윤동현 포트폴리오</span><span>04</span></div>
+</section>
+<section class="page">
+  <div class="hd"><span class="lb">Work 01</span><span class="lb">Process</span></div>
+  <div class="ph"><h2>블렌더로 짜고, AI로 실사화하고, 합성하다</h2></div>
+  <div class="steps" style="grid-template-columns:repeat(4,1fr)">
+    <div class="step"><img src="../../assets/works/01/detail/media/bl_2.jpg"><div class="sn">01</div><h3>3D로 카메라 설계</h3><p>Claude로 블렌더 스크립트를 짜<br>충돌→정지→360° 회전을 한 컷으로</p></div>
+    <div class="step"><img src="../../assets/works/01/detail/media/gj_2.jpg"><div class="sn">02</div><h3>AI로 실사화</h3><p>Genjutsu에 3D 영상과 인물을 넣어<br>움직임은 그대로, 화면만 실사로</p></div>
+    <div class="step"><img src="../../assets/works/01/detail/media/p_green.jpg"><div class="sn">03</div><h3>UI 모션 · 화면 합성</h3><p>내레이션에 맞춘 UI 모션을<br>코너 핀 트래킹으로 폰 화면에 합성</p></div>
+    <div class="step"><img src="../../assets/works/01/detail/media/p_rewind.jpg"><div class="sn">04</div><h3>되감기 연출</h3><p>AI 컷을 역재생해 시간을 되감고<br>이어지는 장면과 색감을 통일</p></div>
+  </div>
+  <div class="sb"><span class="lb">Storyboard</span><div class="row" style="grid-template-columns:repeat(8,1fr)">
+    <figure><img src="../../assets/works/01/detail/frames/c01.jpg"><figcaption><b>01</b>출근길</figcaption></figure>
+    <figure><img src="../../assets/works/01/detail/frames/c03.jpg"><figcaption><b>02</b>충돌</figcaption></figure>
+    <figure><img src="../../assets/works/01/detail/frames/c05.jpg"><figcaption><b>03</b>시간 정지</figcaption></figure>
+    <figure><img src="../../assets/works/01/detail/frames/c08.jpg"><figcaption><b>04</b>보험 가입</figcaption></figure>
+    <figure><img src="../../assets/works/01/detail/frames/c09.jpg"><figcaption><b>05</b>가입 완료</figcaption></figure>
+    <figure><img src="../../assets/works/01/detail/frames/c11.jpg"><figcaption><b>06</b>되감기</figcaption></figure>
+    <figure><img src="../../assets/works/01/detail/frames/c14.jpg"><figcaption><b>07</b>10% 환급</figcaption></figure>
+    <figure><img src="../../assets/works/01/detail/frames/c16.jpg"><figcaption><b>08</b>엔딩</figcaption></figure>
+  </div></div>
+  <div class="ft"><span>윤동현 포트폴리오</span><span>05</span></div>
+</section>
+
+<!-- WORK 02 금연 공익광고 -->
+<section class="page" id="w2">
+  <div class="hd"><span class="lb">Work 02</span><span class="lb">Public Campaign · Series</span></div>
+  <div class="hero">
+    <a class="vid" style="aspect-ratio:16/9" href="https://asuom02.github.io/page/assets/works/04/ep01.mp4"><img src="../../assets/works/04/detail/frames/e1_4.jpg"><span class="play"></span><span class="tag">▶ EP.01 신혼 부부 · 33초</span></a>
+    <div class="sb" style="position:static;margin-top:20px"><div class="row" style="grid-template-columns:repeat(4,1fr)">
+      <img src="../../assets/works/04/detail/frames/e1_1.jpg"><img src="../../assets/works/04/detail/frames/e1_5.jpg"><img src="../../assets/works/04/detail/frames/e2_4.jpg"><img src="../../assets/works/04/detail/frames/e2_5.jpg">
+    </div></div>
+  </div>
+  <div class="info">
+    <span class="no">WORK 02</span>
+    <h2>보이지 않는 위협,<br>간접흡연</h2>
+    <p class="sub">금연 공익광고 시리즈 2편</p>
+    <p class="one">「잠자는 숲속의 공주」와 「백설공주」를<br>가족의 일상으로 옮겨, 담배가 가족과<br>멀어지게 하는 순간을 그렸습니다.</p>
+    <dl class="meta">
+      <dt>러닝타임</dt><dd>EP.01 33초 · EP.02 34초 · 16:9</dd>
+      <dt>참여</dt><dd>3인 팀 프로젝트</dd>
+      <dt>담당</dt><dd>프롬프트 설계 · 영상 업스케일 · 엔딩 타이포 · 크레딧 관리 · 의견 조율</dd>
+      <dt>툴</dt><dd class="chips"><span class="chip">AI 영상 생성</span><span class="chip">Topaz Starlight</span><span class="chip">After Effects</span></dd>
+    </dl>
+    <a class="watch" style="margin-top:auto" href="https://asuom02.github.io/page/assets/works/04/ep01.mp4"><span class="qr" style="width:96px;height:96px"><img src="qr/psa1.png"></span><span><b>▶ EP.01 신혼 부부</b><small>33초</small></span></a>
+    <a class="watch" href="https://asuom02.github.io/page/assets/works/04/ep02.mp4"><span class="qr" style="width:96px;height:96px"><img src="qr/psa2.png"></span><span><b>▶ EP.02 독사과</b><small>34초</small></span></a>
+  </div>
+  <div class="ft"><span>윤동현 포트폴리오</span><span>06</span></div>
+</section>
+<section class="page">
+  <div class="hd"><span class="lb">Work 02</span><span class="lb">Process</span></div>
+  <div class="ph"><h2>프롬프트에서 최종 컷까지</h2><span class="muted" style="font-size:21px;font-weight:700">3인 팀 · 윤동현 담당 파트</span></div>
+  <div class="steps" style="grid-template-columns:repeat(3,1fr)">
+    <div class="step"><img src="../../assets/works/04/detail/frames/prompt-doorway.webp"><div class="sn">01</div><h3>장면 프롬프트 설계</h3><p>두 편의 기본 프롬프트를 작성.<br>조명·렌즈·숏 길이까지 지정해 표정에 집중</p></div>
+    <div class="step"><img src="../../assets/works/04/detail/frames/upscale-ep01-after-1080.webp"><div class="sn">02</div><h3>480p → 1080p 업스케일</h3><p>편집을 마친 두 편 전체를 Topaz로 업스케일.<br>표정과 얼굴선을 지키는 모델 선택</p></div>
+    <div class="step"><img src="../../assets/works/04/detail/frames/typo1.jpg"><div class="sn">03</div><h3>엔딩 타이포그래피</h3><p>두 편의 엔딩 카피를 직접 조판하고<br>투명 MOV로 출력해 장면에 합성</p></div>
+  </div>
+  <div class="sb"><span class="lb">Storyboard · EP.01 / EP.02</span><div class="row" style="grid-template-columns:repeat(8,1fr)">
+    <figure><img src="../../assets/works/04/detail/frames/e1_1.jpg"><figcaption><b>E1</b>퇴근길 흡연</figcaption></figure>
+    <figure><img src="../../assets/works/04/detail/frames/e1_3.jpg"><figcaption><b>E1</b>잠든 아내</figcaption></figure>
+    <figure><img src="../../assets/works/04/detail/frames/e1_4.jpg"><figcaption><b>E1</b>입맞춤 직전</figcaption></figure>
+    <figure><img src="../../assets/works/04/detail/frames/e1_5.jpg"><figcaption><b>E1</b>빈자리</figcaption></figure>
+    <figure><img src="../../assets/works/04/detail/frames/e2_3.jpg"><figcaption><b>E2</b>사과 따기</figcaption></figure>
+    <figure><img src="../../assets/works/04/detail/frames/e2_4.jpg"><figcaption><b>E2</b>건네는 손</figcaption></figure>
+    <figure><img src="../../assets/works/04/detail/frames/e2_5.jpg"><figcaption><b>E2</b>눈 속의 마녀</figcaption></figure>
+    <figure><img src="../../assets/works/04/detail/frames/e2_6.jpg"><figcaption><b>E2</b>폐가 된 사과</figcaption></figure>
+  </div></div>
+  <div class="ft"><span>윤동현 포트폴리오</span><span>07</span></div>
+</section>
+
+<!-- WORK 03 은평의 물길 -->
+<section class="page" id="w3">
+  <div class="hd"><span class="lb">Work 03</span><span class="lb">Media Art · 15:1 LED</span></div>
+  <div class="hero">
+    <a class="vid" style="aspect-ratio:16/9" href="https://asuom02.github.io/page/assets/exhibition/"><img src="../../assets/exhibition/assets/exhibit_02.jpg"><span class="tag">불광천 미디어브릿지 상영 현장</span></a>
+    <div class="sb" style="position:static;margin-top:20px"><div class="row" style="grid-template-columns:1fr">
+      <img src="../../assets/exhibition/assets/scene_02.jpg" style="aspect-ratio:15/1">
+    </div></div>
+  </div>
+  <div class="info">
+    <span class="no">WORK 03</span>
+    <h2>은평의 물길</h2>
+    <p class="sub">EMLAB 2026 〈프롬프트 투 모션〉 상영작</p>
+    <p class="one">북한산에서 불광천까지, 땅속으로 숨어<br>흐르던 물길을 다리 위 15:1 LED에<br>하나의 파노라마로 드러냈습니다.</p>
+    <dl class="meta">
+      <dt>러닝타임</dt><dd>2분 15초 · 6480×432 (15:1)</dd>
+      <dt>전시</dt><dd>2026.11.20 – 12.12 불광천 미디어브릿지</dd>
+      <dt>참여</dt><dd>개인 작업 · 기여도 100%</dd>
+      <dt>툴</dt><dd class="chips"><span class="chip">Midjourney</span><span class="chip">Nano Banana Pro</span><span class="chip">Sunra AI</span><span class="chip">Topaz</span><span class="chip">After Effects</span></dd>
+    </dl>
+    <a class="watch" href="https://asuom02.github.io/page/assets/exhibition/"><span class="qr"><img src="qr/exh.png"></span><span><b>▶ 전시 페이지 보기</b><small>상영 영상 · 제작 과정 · 현장 기록</small></span></a>
+  </div>
+  <div class="ft"><span>윤동현 포트폴리오</span><span>08</span></div>
+</section>
+<section class="page">
+  <div class="hd"><span class="lb">Work 03</span><span class="lb">Pipeline</span></div>
+  <div class="ph"><h2>15:1 비율을 위한 AI 제작 파이프라인</h2></div>
+  <div class="steps" style="grid-template-columns:repeat(3,1fr)">
+    <div class="step"><img src="../../assets/exhibition/assets/concept_title.jpg"><div class="sn">01</div><h3>기획 · 장면 생성</h3><p>장면별 시작·끝 프레임 24장으로 흐름을 짜고<br>초록 매트 가이드 안에서 15:1로 생성</p></div>
+    <div class="step"><img src="../../assets/exhibition/assets/pipe_03.jpg" style="object-fit:contain;background:#0a0b0e"><div class="sn">02</div><h3>실사 합성 · 조립</h3><p>간판·로고는 실사 그대로 합성하고<br>9개 장면을 48,312px 한 장으로 연결</p></div>
+    <div class="step"><img src="../../assets/exhibition/assets/exhibit_01.jpg"><div class="sn">03</div><h3>스크롤 · 물결 렌더</h3><p>그림은 초당 255px로 흐르고 물결만 따로 합성.<br>6480×432 · 30fps로 상영용 출력</p></div>
+  </div>
+  <div class="sb"><span class="lb">Panorama · 북한산 → 불광천</span><div class="row" style="grid-template-columns:1fr;gap:8px">
+    <img src="../../assets/exhibition/assets/scene_05.jpg" style="aspect-ratio:15/1"><img src="../../assets/exhibition/assets/scene_09.jpg" style="aspect-ratio:15/1">
+  </div></div>
+  <div class="ft"><span>윤동현 포트폴리오</span><span>09</span></div>
+</section>
+
+<!-- WORK 04 PV5 -->
+<section class="page" id="w4">
+  <div class="hd"><span class="lb">Work 04</span><span class="lb">Kia PBV · 3D Animation</span></div>
+  <div class="hero">
+    <a class="vid" style="aspect-ratio:16/9" href="https://asuom02.github.io/page/assets/works/02/video.mp4"><img src="../../assets/works/02/detail/media/poster.jpg"><span class="play"></span><span class="tag">▶ 영상 보기 · 43초</span></a>
+    <div class="sb" style="position:static;margin-top:20px"><div class="row" style="grid-template-columns:repeat(4,1fr)">
+      <img src="../../assets/works/02/detail/frames/c01.jpg"><img src="../../assets/works/02/detail/frames/c05.jpg"><img src="../../assets/works/02/detail/frames/c08.jpg"><img src="../../assets/works/02/detail/frames/c10.jpg">
+    </div></div>
+  </div>
+  <div class="info">
+    <span class="no">WORK 04</span>
+    <h2>하나의 공간에<br>담기는 일상</h2>
+    <p class="sub">기아 PV5 패신저 광고</p>
+    <p class="one">일터에서 캠핑장, 온 가족의 주말까지.<br>투박한 밴 이미지 대신 따뜻한 3D 애니메이션으로<br>라이프스타일 차량을 그렸습니다.</p>
+    <dl class="meta">
+      <dt>러닝타임</dt><dd>43초 · 16:9</dd>
+      <dt>참여</dt><dd>개인 작업 · 기여도 100%</dd>
+      <dt>담당</dt><dd>기획 · 스토리보드 · 3D 애니메이션 생성(AI I2V) · 편집</dd>
+    </dl>
+    <a class="watch" href="https://asuom02.github.io/page/assets/works/02/video.mp4"><span class="qr"><img src="qr/pv5.png"></span><span><b>▶ 영상 보기</b><small>QR을 찍거나 누르면 재생됩니다</small></span></a>
+  </div>
+  <div class="ft"><span>윤동현 포트폴리오</span><span>10</span></div>
+</section>
+<section class="page">
+  <div class="hd"><span class="lb">Work 04</span><span class="lb">Production</span></div>
+  <div class="ph"><h2>세 가지 쓰임, 하나의 공간</h2></div>
+  <div class="steps" style="grid-template-columns:repeat(3,1fr)">
+    <div class="step"><img src="../../assets/works/02/detail/media/work.jpg"><div class="sn">USE 01 · 00–16s</div><h3>일터가 되는 차</h3><p>키 큰 화분도 서서 들어가는 트렁크.<br>꽃집 사장의 배달·운반용으로</p></div>
+    <div class="step"><img src="../../assets/works/02/detail/media/camp.jpg"><div class="sn">USE 02 · 16–22s</div><h3>레저를 즐기는 차</h3><p>시트를 접으면 누울 수 있는 공간.<br>어디든 가서 쉬는 나만의 캠핑장</p></div>
+    <div class="step"><img src="../../assets/works/02/detail/media/family.jpg"><div class="sn">USE 03 · 22–32s</div><h3>3대가 함께 타는 7인승</h3><p>슬라이딩 도어로 편한 승하차.<br>조부모님과 반려견까지 한 번에</p></div>
+  </div>
+  <div class="sb"><span class="lb">Storyboard</span><div class="row" style="grid-template-columns:repeat(8,1fr)">
+    <figure><img src="../../assets/works/02/detail/frames/c02.jpg"><figcaption><b>01</b>타이틀</figcaption></figure>
+    <figure><img src="../../assets/works/02/detail/frames/c04.jpg"><figcaption><b>02</b>꽃집 출발</figcaption></figure>
+    <figure><img src="../../assets/works/02/detail/frames/c05.jpg"><figcaption><b>03</b>플랫 플로어</figcaption></figure>
+    <figure><img src="../../assets/works/02/detail/frames/c07.jpg"><figcaption><b>04</b>호숫가</figcaption></figure>
+    <figure><img src="../../assets/works/02/detail/frames/c08.jpg"><figcaption><b>05</b>폴딩 트렁크</figcaption></figure>
+    <figure><img src="../../assets/works/02/detail/frames/c09.jpg"><figcaption><b>06</b>가족 승차</figcaption></figure>
+    <figure><img src="../../assets/works/02/detail/frames/c11.jpg"><figcaption><b>07</b>퇴근길</figcaption></figure>
+    <figure><img src="../../assets/works/02/detail/frames/c12.jpg"><figcaption><b>08</b>엔딩</figcaption></figure>
+  </div></div>
+  <div class="ft"><span>윤동현 포트폴리오</span><span>11</span></div>
+</section>
+
+<!-- WORK 05 Spotify -->
+<section class="page" id="w5">
+  <div class="hd"><span class="lb">Work 05</span><span class="lb">Spotify · Short-form</span></div>
+  <div class="hero" style="display:flex;gap:20px;width:1180px">
+    <a class="vid" style="width:470px;aspect-ratio:9/16;flex:none" href="https://asuom02.github.io/page/assets/works/03/shorts.mp4"><img src="../../assets/works/03/detail/frames/s3.4.jpg"><span class="play"></span><span class="tag">▶ 영상 보기 · 30초</span></a>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-content:start;flex:1">
+      <img src="../../assets/works/03/detail/frames/s8.2.jpg" style="width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:10px">
+      <img src="../../assets/works/03/detail/frames/s15.7.jpg" style="width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:10px">
+      <img src="../../assets/works/03/detail/frames/s21.6.jpg" style="width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:10px">
+      <img src="../../assets/works/03/detail/frames/s6.1.jpg" style="width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:10px">
+      <img src="../../assets/works/03/detail/frames/s17.5.jpg" style="width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:10px">
+      <img src="../../assets/works/03/detail/frames/s26.8.jpg" style="width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:10px">
+    </div>
+  </div>
+  <div class="info">
+    <span class="no">WORK 05</span>
+    <h2>Spotify<br>Wrapped 2026</h2>
+    <p class="sub">연말결산 공개 숏폼 컨셉 광고</p>
+    <p class="one">결산 카드와 같은 세로 화면으로<br>2026 연말결산 공개를 알리는<br>숏츠·릴스용 티저입니다.</p>
+    <dl class="meta">
+      <dt>러닝타임</dt><dd>30초 · 9:16</dd>
+      <dt>참여</dt><dd>개인 작업 · 기여도 100%</dd>
+      <dt>담당</dt><dd>기획 · 디자인 · 모션그래픽 · 편집</dd>
+      <dt>툴</dt><dd class="chips"><span class="chip">After Effects</span><span class="chip">Photoshop</span><span class="chip">Claude Code</span></dd>
+    </dl>
+    <a class="watch" href="https://asuom02.github.io/page/assets/works/03/shorts.mp4"><span class="qr"><img src="qr/sp.png"></span><span><b>▶ 영상 보기</b><small>QR을 찍거나 누르면 재생됩니다</small></span></a>
+  </div>
+  <div class="ft"><span>윤동현 포트폴리오</span><span>12</span></div>
+</section>
+
+<!-- 마지막 -->
+<section class="page end">
+  <div class="lb" style="color:var(--text)">Contact</div>
+  <div class="big" style="margin-top:24px">THANK<br>YOU</div>
+  <div class="r">
+    <div><span class="lb">Email</span>dhauvinfy@naver.com</div>
+    <div><span class="lb">Website</span><a href="https://asuom02.github.io/page/">asuom02.github.io/page ↗</a></div>
+    <a class="qr" href="https://asuom02.github.io/page/" style="width:130px;height:130px"><img src="qr/site.png"></a>
+  </div>
+</section>
+
+</body>
+</html>
