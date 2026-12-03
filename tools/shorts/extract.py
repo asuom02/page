@@ -45,48 +45,36 @@ def main():
         if t not in cache:
             cache[t] = frame(t)
         Image.fromarray(cache[t][y0:y0 + h, x0:x0 + w]).resize((560, 560), Image.LANCZOS).save(f"{OUT}/cover_{y}.jpg", quality=94)
-    # 휴대폰 디스크: 8.9~16.8초. 원본 원은 중심 (637.5, 563), 반지름 508 (세 카드 공통)
+    # 휴대폰: 8.9~16.8초. 뒤의 원은 shorts.html에서 벡터로 새로 그리고, 여기서는 휴대폰(그림자 포함)만 떼어낸다.
+    # 원 색은 프레임마다 원 안쪽 빈 곳(200, 563)에서 뽑아 disc/colors.json에 저장한다.
     os.makedirs(f"{OUT}/disc", exist_ok=True)
-    cx, cy, r = 637.5, 563.0, 508.0
-    s = 1040
+    cx, cy, s = 637.5, 563.0, 1040
     x0, y0 = int(round(cx - s / 2)), int(round(cy - s / 2))
     raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", "8.9", "-t", "7.9", "-i", SRC,
                           "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True, check=True).stdout
     frames = np.frombuffer(raw, np.uint8).reshape(-1, 1080, 1920, 3)
+    colors = []
+    bg = np.array([12, 11, 16], float)
     yy, xx = np.mgrid[0:s, 0:s].astype(float)
-    bg = np.array([12, 11, 16])
-
-    def fit_circle(fr):
-        """원 왼쪽 경계(자막이 없는 쪽)의 점들로 원을 맞춘다. 실패하면 기본값."""
-        diff = np.abs(fr.astype(int) - bg).sum(2) > 6
-        pts = []
-        for y in range(140, 1000, 20):
-            xs = np.where(diff[y, :640])[0]
-            if len(xs):
-                pts.append((xs[0], y))
-        if len(pts) < 20:
-            return cx, cy, r
-        P = np.array(pts, float)
-        A = np.c_[2 * P[:, 0], 2 * P[:, 1], np.ones(len(P))]
-        b = (P ** 2).sum(1)
-        (a, c, k), *_ = np.linalg.lstsq(A, b, rcond=None)
-        rr = np.sqrt(k + a * a + c * c)
-        res = np.abs(np.hypot(P[:, 0] - a, P[:, 1] - c) - rr).max()
-        if res > 3 or abs(rr - r) > 40 or abs(a - cx) > 40 or abs(c - cy) > 40:
-            return cx, cy, r
-        return a, c, rr
-
+    dist = np.hypot(xx + x0 + 0.5 - cx, yy + y0 + 0.5 - cy)
     for i, fr in enumerate(frames):
-        fx, fy, fr_r = fit_circle(fr)
-        fr = fr.copy()
-        # 원 오른쪽으로 들어온 원본 자막(x>=1050)은 같은 행의 원 안쪽 색(x=1040)으로 덮는다
-        fr[:, 1050:] = fr[:, 1040:1041]
+        ref = fr[555:571, 192:208].reshape(-1, 3).mean(0)
+        colors.append("#%02x%02x%02x" % tuple(int(round(v)) for v in ref))
         pad = np.zeros((s, s, 3), np.uint8)
         ys, ye = max(0, y0), min(1080, y0 + s)
         pad[ys - y0:ye - y0] = fr[ys:ye, x0:x0 + s]
-        dist = np.hypot(xx + x0 + 0.5 - fx, yy + y0 + 0.5 - fy)
-        alpha = (np.clip(fr_r - 0.5 - dist + 0.5, 0, 1) * 255).astype(np.uint8)
-        Image.fromarray(np.dstack([pad, alpha]), "RGBA").save(f"{OUT}/disc/{i:04d}.png", compress_level=1)
+        d = np.abs(pad.astype(float) - ref).sum(2)
+        a = np.clip((d - 14) / 22, 0, 1)
+        # 원 바깥(반지름 498 이상)은 배경색과도 비교해, 배경이면 투명하게
+        db = np.abs(pad.astype(float) - bg).sum(2)
+        outside = np.clip((dist - 498) / 6, 0, 1)
+        a = np.minimum(a, 1 - outside * (1 - np.clip((db - 14) / 22, 0, 1)))
+        a[:ys - y0] = 0; a[ye - y0:] = 0  # 화면 밖(패딩) 영역
+        a[:, 1050 - x0:] = 0          # 오른쪽에 걸친 원본 자막 제거(휴대폰은 여기까지 오지 않음)
+        a = np.asarray(Image.fromarray((a * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(0.8)))
+        Image.fromarray(np.dstack([pad, a]), "RGBA").save(f"{OUT}/disc/{i:04d}.png", compress_level=1)
+    import json
+    json.dump(colors, open(f"{OUT}/disc/colors.json", "w"))
     print("disc frames", len(frames))
 
 

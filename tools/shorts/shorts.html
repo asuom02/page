@@ -230,7 +230,10 @@ function bridge(t) {
 
 // ---------- 3. PROOF ----------
 const s3 = scene('proof');
+const discBg = el(s3, 'div', 'abs', { width: '1016px', height: '1016px', borderRadius: '50%' });
 const disc = el(s3, 'img', 'abs', { width: '1040px', height: '1040px' });
+let discColors = null;
+fetch(B + 'disc/colors.json').then(r => r.json()).then(c => discColors = c);
 const progBars = [0, 1, 2].map(i => { const w = el(s3, 'div', 'abs', { width: '293px', height: '8px', borderRadius: '4px', background: 'rgba(244,241,234,0.2)', overflow: 'hidden' });
   w.fill = el(w, 'div', '', { width: '0%', height: '100%', background: 'var(--paper)' }); return w; });
 const cards = [
@@ -245,7 +248,12 @@ async function proof(t) {
   if (idx !== discIdx) { discIdx = idx; disc.src = `${B}disc/${String(idx).padStart(4, '0')}.png`; await disc.decode(); }
   const pop = E.outBack(prog(t, T.C, T.C + 0.45));
   const out = E.inCubic(prog(t, 16.5, 16.73));
-  put(disc, { x: 540, y: 1150 + wiggle(t, .3, 8) + out * 200, s: lerp(0.55, 1, pop) * (1 - out * .15) });
+  const dp = { x: 540, y: 1150 + wiggle(t, .3, 8) + out * 200, s: lerp(0.55, 1, pop) * (1 - out * .15) };
+  put(disc, dp);
+  // 원은 새로 그린다: 원본 원 색을 프레임별로 따라가되, 원이 생기기 전 초반은 첫 카드 색으로 고정
+  const col = discColors ? discColors[Math.max(idx, 15)] : '#0e1c26';
+  discBg.style.background = `radial-gradient(circle at 50% 35%, ${col} 0%, ${col} 55%, color-mix(in srgb, ${col} 82%, #000) 100%)`;
+  put(discBg, { ...dp, s: dp.s * E.outBack(prog(t, T.C, T.C + 0.4)) });
   progBars.forEach((w, i) => {
     put(w, { x: 80 + 146.5 + i * 313, y: 250, o: prog(t, T.C, T.C + .3) * (1 - out) });
     const c = cards[i]; w.fill.style.width = (prog(t, c.t0, c.t1) * 100) + '%';
@@ -432,7 +440,7 @@ window.render = async (t) => {
   doWipes(t);
   await Promise.all([...document.images].filter(i => !i.complete).map(i => i.decode().catch(() => {})));
 };
-window.ready = (async () => { await Promise.all(['900 100px "Archivo Expanded"', '900 100px Pretendard', '700 100px Pretendard', '400 100px Pretendard'].map(f => document.fonts.load(f, '가A'))); await document.fonts.ready; await Promise.all([...document.images].map(i => i.decode().catch(() => {}))); })();
+window.ready = (async () => { while (!discColors) await new Promise(r => setTimeout(r, 20)); await Promise.all(['900 100px "Archivo Expanded"', '900 100px Pretendard', '700 100px Pretendard', '400 100px Pretendard'].map(f => document.fonts.load(f, '가A'))); await document.fonts.ready; await Promise.all([...document.images].map(i => i.decode().catch(() => {}))); })();
 </script>
 </body>
 </html>
