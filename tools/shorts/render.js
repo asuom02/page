@@ -14,7 +14,7 @@ const FPS = 30;
   await page.goto('file://' + path.join(__dirname, 'shorts.html'));
   await page.evaluate(() => window.ready);
   const ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-framerate', String(FPS), '-i', '-',
-    '-ss', String(T0), '-i', path.join(ROOT, 'assets/works/03/video.mp4'), '-map', '0:v', '-map', '1:a',
+    '-ss', String(T0), '-i', path.join(ROOT, 'assets/works/03/original-16x9/video.mp4'), '-map', '0:v', '-map', '1:a',
     '-t', String(T1 - T0), '-c:v', 'libx264', '-preset', 'slow', '-crf', '17', '-pix_fmt', 'yuv420p',
     '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', OUT], { stdio: ['pipe', 'inherit', 'inherit'] });
   const n = Math.round((T1 - T0) * FPS);

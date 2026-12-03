@@ -7,7 +7,7 @@ from PIL import Image, ImageDraw, ImageFilter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
-SRC = os.path.join(ROOT, "assets/works/03/video.mp4")
+SRC = os.path.join(ROOT, "assets/works/03/original-16x9/video.mp4")
 OUT = os.path.join(HERE, ".build")
 
 

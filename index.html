@@ -548,6 +548,9 @@
       object-fit: contain;
     }
 
+    /* 3번(세로 숏폼): 16:9 플레이어 안에 영상 배경색으로 세로 화면을 가운데 세움 */
+    #film-2 .video-frame { background: #121114; }
+
     .video-frame .media-placeholder {
       position: absolute;
       inset: 0;
@@ -1364,7 +1367,7 @@
             </button>
             <button class="thumbnail" type="button" id="film-tab-2" role="tab" aria-selected="false" aria-controls="film-2" tabindex="-1">
               <span class="thumb-crop">
-                <img src="assets/works/03/thumbnail.jpg" alt="작품 3 썸네일" onerror="this.parentElement.innerHTML='&lt;span class=\'media-placeholder\'&gt;썸네일 03&lt;/span&gt;'">
+                <img src="assets/works/03/thumbnail.jpg?v=shorts" alt="Spotify Wrapped 2026 세로 숏폼 장면 세 컷" onerror="this.parentElement.innerHTML='&lt;span class=\'media-placeholder\'&gt;썸네일 03&lt;/span&gt;'">
               </span>
             </button>
             <button class="thumbnail" type="button" id="film-tab-3" role="tab" aria-selected="false" aria-controls="film-3" tabindex="-1">
@@ -1400,13 +1403,13 @@
               </article>
               <article class="film" id="film-2" role="tabpanel" aria-labelledby="film-tab-2" inert aria-hidden="true">
                 <div class="video-frame">
-                  <video controls playsinline preload="metadata" src="assets/works/03/video.mp4" poster="assets/works/03/thumbnail.jpg"></video>
+                  <video controls playsinline preload="metadata" src="assets/works/03/shorts.mp4" poster="assets/works/03/poster.jpg"></video>
                 </div>
                 <div class="film-info">
                   <div class="film-title"><h2>Spotify Wrapped 2026</h2><div class="pdf-links"><a href="assets/works/03/detail/index.html" target="_blank" rel="noopener">기획안 열람 ↗</a></div></div>
-                  <p class="film-duration">재생시간 30초</p>
+                  <p class="film-duration">재생시간 30초 · 9:16 숏폼</p>
                   <p class="film-role"><span class="role-badge">개인 작업 · 기여도 100%</span><span class="role-list"><i>기획</i> · <i>디자인</i> · <i>모션그래픽</i> · <i>편집</i></span></p>
-                  <p>2026 연말결산 공개를 알리는 컨셉 프로모션 영상입니다. 30초를 5개 구간으로 나누어 브랜드 각인부터 데이터 시각화, 다음 시즌 예고까지 연결했습니다.</p>
+                  <p>2026 연말결산 공개를 알리는 세로형(9:16) 숏폼 컨셉 광고입니다. 30초를 5개 구간으로 나누어 브랜드 각인부터 데이터 시각화, 다음 시즌 예고까지 연결했습니다.</p>
                 </div>
               </article>
               <article class="film" id="film-3" role="tabpanel" aria-labelledby="film-tab-3" inert aria-hidden="true">
